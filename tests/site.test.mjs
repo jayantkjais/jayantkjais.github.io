@@ -13,12 +13,7 @@ test('project links and page anchors are unique and resolve', () => {
   }
   const tabs = [...html.matchAll(/id="choose-([^"]+)"\s+href="#([^"]+)"/g)];
   const panelIds = [...html.matchAll(/<article id="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(panelIds, [
-    'static-copy-diff',
-    'pages-redirect-check',
-    'csv-intake-check',
-    'contact-form-checklist',
-  ]);
+  assert.deepEqual(panelIds, ['static-copy-diff', 'contact-form-checklist']);
   assert.deepEqual(
     tabs.map((m) => m[1]),
     panelIds

@@ -19,7 +19,7 @@
   font-display: swap;
 }
 
-/* The warm paper and the four binder tabs share their palette with the project marks. */
+/* The warm paper and the project tabs share their palette with the project marks. */
 :root {
   color-scheme: light;
   --sans: 'Public Sans', system-ui, sans-serif;
@@ -135,7 +135,7 @@ pre {
 .sr-only,
 .skip:not(:focus),
 fieldset input[type='radio'],
-fieldset:not(#keys) legend {
+fieldset legend {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -269,6 +269,7 @@ h2 {
   font-size: clamp(1.55rem, 2.5vw, 2.05rem);
 }
 h3 {
+  overflow-wrap: anywhere;
   font-size: clamp(2rem, 3.2vw, 2.85rem);
   font-weight: 630;
 }
@@ -306,16 +307,10 @@ h3 {
   background: color-mix(in srgb, var(--rule) 41%, var(--paper));
   text-decoration: none;
 }
-.tools a:first-child {
+#choose-static-copy-diff {
   --stripe: #eba822;
 }
-.tools a:nth-child(2) {
-  --stripe: #ed6237;
-}
-.tools a:nth-child(3) {
-  --stripe: #9373d6;
-}
-.tools a:nth-child(4) {
+#choose-contact-form-checklist {
   --stripe: #2e9a78;
 }
 .tools b {
@@ -385,9 +380,7 @@ article:focus-visible {
   padding-block: 0.625rem 0.5rem;
 }
 .kind,
-.filebar,
-.column-head,
-.key-note > span:first-child {
+.column-head {
   font: 560 0.78rem/1.5 var(--mono);
   letter-spacing: 0.045em;
   text-transform: uppercase;
@@ -445,9 +438,7 @@ article:focus-visible {
   flex-basis: 100%;
 }
 .actions a,
-.actions button,
-.filebar button,
-.query button {
+.actions button {
   text-decoration: underline;
   text-decoration-color: var(--edge);
 }
@@ -968,8 +959,7 @@ header nav,
   .intro,
   .policy-links a,
   .actions > *,
-  .actions summary,
-  .filebar {
+  .actions summary {
     overflow-wrap: anywhere;
   }
 }
@@ -1004,21 +994,12 @@ header nav,
     .ready .paper {
       grid-row: 2;
     }
-    .ready .saved {
-      grid-row: 3;
-    }
     .ready .task {
       display: flex;
       flex-direction: column;
     }
-    .task > :is(.verdict, #inventory, #delivery, #day-control) {
+    .task > :is(#delivery, #day-control) {
       margin-block-end: 0;
-    }
-    .ready :is(.query, .phrase > div) {
-      flex-wrap: wrap;
-    }
-    .ready .query input {
-      flex: 1 0 min(11rem, 100%);
     }
   }
 }

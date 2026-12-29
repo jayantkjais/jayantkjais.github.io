@@ -8,9 +8,7 @@ Would the shop take back a purchase on day 21? Move the slider to compare a publ
 
 ## Try an example
 
-- [Textwake](https://jayantkjais.github.io/#static-copy-diff) shows which parts of a return policy changed. Open a line to find it in the downloadable report.
-- [Routefinch](https://jayantkjais.github.io/#pages-redirect-check) runs Cloudflare Pages redirect rules. Save a path, edit a rule and see whether its destination changes.
-- [Rowdock](https://jayantkjais.github.io/#csv-intake-check) checks a CSV for duplicate records. Pick the columns that identify a row and download the schema.
+- [Textwake](https://jayantkjais.github.io/#static-copy-diff) compares two saved copies of a sample return policy. Open a line to find it in the downloadable report.
 - [Inbox Run](https://jayantkjais.github.io/#contact-form-checklist) follows a test message from a contact form to your inbox. The checklist never submits a message.
 
 Try [the same CSV row in two versions of Vim Table Mode](https://jayantkjais.github.io/#vim-table-mode), or [ask your browser which option is selected](https://jayantkjais.github.io/#cascadia). Each example links to the pull request in its original project.

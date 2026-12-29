@@ -8,15 +8,15 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
     />
-    <title>Jayant Jaiswal · Open-source tools for data imports and website releases</title>
+    <title>Jayant Jaiswal · Website tools and open-source contributions</title>
     <meta
       name="description"
-      content="Try Jayant Jaiswal’s open-source tools for validating CSV imports, testing Cloudflare Pages redirect rules, reviewing HTML text changes and testing contact form delivery."
+      content="Compare the wording of two saved web pages, test a contact form and explore open-source fixes by Jayant Jaiswal."
     />
     <meta property="og:title" content="Jayant Jaiswal · Open-source tools" />
     <meta
       property="og:description"
-      content="Trace a redirect, spot a duplicate row, review a copy change or check form delivery."
+      content="Compare two saved pages or follow a test message to your inbox."
     />
     <meta name="referrer" content="no-referrer" />
     <meta property="og:url" content="https://jayantkjais.github.io/" />
@@ -91,21 +91,13 @@
       <section id="tools" aria-labelledby="tool-title">
         <div class="section-heading">
           <h2 id="tool-title">Projects</h2>
-          <span class="tip" id="chooser-hint">Try a live example.</span>
+          <span class="tip" id="chooser-hint">Try an example.</span>
         </div>
         <nav aria-label="Choose a tool" class="tools">
           <a id="choose-static-copy-diff" href="#static-copy-diff" aria-current="location"
             ><img width="31" height="31" src="icons/static-copy-diff.svg" alt="" /><b
               >Textwake</b
             ></a
-          >
-          <a id="choose-pages-redirect-check" href="#pages-redirect-check"
-            ><img width="31" height="31" src="icons/pages-redirect-check.svg" alt="" /><b
-              >Routefinch</b
-            ></a
-          >
-          <a id="choose-csv-intake-check" href="#csv-intake-check"
-            ><img width="31" height="31" src="icons/csv-intake-check.svg" alt="" /><b>Rowdock</b></a
           >
           <a id="choose-contact-form-checklist" href="#contact-form-checklist"
             ><img width="31" height="31" src="icons/contact-form-checklist.svg" alt="" /><b
@@ -116,11 +108,11 @@
         <div class="showcase">
           <article id="static-copy-diff" aria-labelledby="diff-title">
             <div class="task">
-              <p class="kind">Website copy</p>
+              <p class="kind">Sample · Two saved pages</p>
               <h3 id="diff-title">Can I still return it?</h3>
               <p id="diff-intro">
-                A shop cut its return window in half. Slide through the days to see when the two
-                policies disagree.
+                The shop’s old page says 30 days. Its new page says 14. Pick a day to see how the
+                answer changes.
               </p>
               <div id="day-control" hidden>
                 <label for="days"
@@ -195,215 +187,13 @@
               >
             </div>
           </article>
-          <article id="pages-redirect-check" aria-labelledby="pages-title">
-            <div class="task">
-              <p class="kind">Cloudflare Pages</p>
-              <h3 id="pages-title">Where does this link go?</h3>
-              <p>Try an old URL to find the rule that redirects it.</p>
-              <div class="controls">
-                <label for="pathname">Request path</label>
-                <div class="query">
-                  <input
-                    id="pathname"
-                    type="text"
-                    autocomplete="off"
-                    autocapitalize="none"
-                    spellcheck="false"
-                    maxlength="512"
-                    value="/admissions"
-                  /><button id="restore">Reset</button>
-                </div>
-              </div>
-              <div class="presets" aria-label="Example paths" role="group" hidden>
-                <button type="button" data-route="/admissions">/admissions</button>
-                <button type="button" data-route="/term-dates">/term-dates</button>
-                <button type="button" data-route="/old-news/2024">/old-news/2024</button>
-              </div>
-              <div class="verdict">
-                <svg
-                  viewBox="0 0 48 36"
-                  width="44"
-                  height="33"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  aria-hidden="true"
-                  class="tracks"
-                >
-                  <path class="unrouted" d="M5 18H14C25 18 22 29 33 29H43"></path>
-                  <path class="routed" d="M5 18H14C25 18 22 7 33 7H43"></path>
-                  <circle cx="5" cy="18" r="3" class="origin"></circle>
-                  <path class="to" d="M38 3L44 7 38 11"></path>
-                </svg>
-                <output for="pathname rule-edit" id="route">301 redirect to /enrolment</output>
-                <button id="keep" hidden>Save as test</button>
-              </div>
-            </div>
-            <div class="paper">
-              <div class="filebar">
-                <label for="rule-edit" id="file-label">_redirects</label>
-                <button type="button" id="edit" aria-controls="rule-edit" hidden>Edit rules</button>
-              </div>
-              <div class="rules" id="rule-list">
-                <code data-line="1"># Example school website redirects</code>
-                <code data-line="2">/admissions /enrolment 301</code>
-                <code data-line="3">/term-dates /families/calendar 302</code>
-                <code data-line="4">/old-news/* /news/:splat 301</code>
-              </div>
-              <textarea
-                id="rule-edit"
-                rows="5"
-                aria-describedby="edit-note"
-                spellcheck="false"
-                autocorrect="off"
-                autocapitalize="none"
-                hidden
-              ></textarea>
-              <p id="edit-note" hidden>
-                Edits stay in this tab. Preview up to 16,000 characters and 2,100 lines. Reset
-                restores the sample.
-              </p>
-              <div id="rule-status" role="status" hidden></div>
-
-              <p class="file-note">
-                Save a path as a test, then edit a rule to check whether its destination changes.
-              </p>
-            </div>
-            <section class="saved" id="case-list" aria-labelledby="case-title" hidden>
-              <h4 id="case-title">Saved tests</h4>
-              <p id="case-count" role="status"></p>
-              <ol id="cases"></ol>
-              <button id="cases-file">Download routes.json</button>
-              <small
-                >Saved in this tab until you reload. Reset restores the example rules and keeps your
-                tests.</small
-              >
-            </section>
-
-            <div class="actions">
-              <details>
-                <summary>Run locally</summary>
-                <pre><code id="route-command">node bin/pages-redirect-check.js --path /admissions examples/_redirects</code></pre>
-              </details>
-              <a
-                id="rule-file"
-                href="https://github.com/jayantkjais/pages-redirect-check/blob/main/examples/_redirects"
-                >Example file</a
-              >
-              <button type="button" id="save-rules" hidden>Download _redirects</button>
-              <a href="https://github.com/jayantkjais/pages-redirect-check" class="source"
-                >Source <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
-          <article id="csv-intake-check" aria-labelledby="csv-title">
-            <div class="task">
-              <p class="kind">CSV imports</p>
-              <h3 id="csv-title">Did we count it twice?</h3>
-              <p id="csv-intro">
-                Three rows list the same notebook. Match the item and batch to find the duplicate.
-              </p>
-              <fieldset>
-                <legend>Inventory export</legend>
-                <label
-                  ><input type="radio" name="csv" value="duplicate" checked /><span
-                    >Duplicate</span
-                  ></label
-                >
-                <label
-                  ><input type="radio" name="csv" value="corrected" /><span>Corrected</span></label
-                >
-                <label hidden id="custom-tab"
-                  ><input type="radio" name="csv" value="custom" /><span>Paste CSV</span></label
-                >
-              </fieldset>
-
-              <output id="inventory">Line 4 repeats the key on line 2.</output>
-            </div>
-            <div class="paper">
-              <div class="filebar" id="stock-title">
-                <span>inventory.csv</span><span id="record-count">3 records</span>
-              </div>
-              <section id="paste-area" hidden aria-label="Check your CSV">
-                <label for="my-csv">Paste a comma-separated table with column names</label>
-                <textarea
-                  id="my-csv"
-                  rows="5"
-                  spellcheck="false"
-                  autocomplete="off"
-                  autocorrect="off"
-                  autocapitalize="none"
-                  aria-describedby="paste-hint"
-                ></textarea>
-                <p id="paste-hint">
-                  Up to 50,000 characters, 64 columns and 1,000 records. Your rows stay in this tab.
-                  Only the column names and key selection go in the schema.
-                </p>
-                <fieldset id="keys"><legend>Which columns identify a row?</legend></fieldset>
-                <div class="csv-buttons">
-                  <button id="save-schema" type="button">Download schema.json</button>
-                  <button id="clear-csv" type="button">Clear</button>
-                </div>
-              </section>
-              <table id="stock">
-                <thead>
-                  <tr>
-                    <th>Line</th>
-                    <th>Item</th>
-                    <th>Batch</th>
-                    <th><abbr title="Quantity">Qty</abbr></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row" data-label="Line">2</th>
-                    <td data-label="Item">notebook</td>
-                    <td data-label="Batch">blue</td>
-                    <td data-label="Quantity">15</td>
-                  </tr>
-                  <tr>
-                    <th scope="row" data-label="Line">3</th>
-                    <td data-label="Item">notebook</td>
-                    <td data-label="Batch">green</td>
-                    <td data-label="Quantity">8</td>
-                  </tr>
-                  <tr>
-                    <th scope="row" data-label="Line">4</th>
-                    <td data-label="Item">notebook</td>
-                    <td data-label="Batch">blue</td>
-                    <td data-label="Quantity">15</td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <div class="key-note" id="key-note">
-                <span>Match on</span><code>item</code><span aria-label="and">+</span
-                ><code>batch</code>
-              </div>
-            </div>
-            <div class="actions">
-              <details>
-                <summary>Run locally</summary>
-                <pre><code id="csv-command">python3 csv_intake_check.py examples/inventory-duplicate.csv --key item --key batch</code></pre>
-              </details>
-              <a
-                id="csv-file"
-                href="https://github.com/jayantkjais/csv-intake-check/blob/main/examples/inventory-duplicate.csv"
-                >Example file</a
-              >
-              <a href="https://github.com/jayantkjais/csv-intake-check" class="source"
-                >Source <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
           <article id="contact-form-checklist" aria-labelledby="inbox-title">
             <div class="task">
-              <p class="kind">Contact forms</p>
-              <h3 id="inbox-title">Did the message arrive?</h3>
+              <p class="kind">Manual delivery test</p>
+              <h3 id="inbox-title">Did the email arrive?</h3>
               <p>
-                Add this phrase to a test on your own site. Check it against the message in your
-                inbox.
+                Submit this phrase through your contact form. Find it in the recipient’s inbox and
+                check that a reply reaches you.
               </p>
               <div class="phrase" hidden>
                 <span>Test phrase</span>

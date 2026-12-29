@@ -1,4 +1,4 @@
-/* Controls shared by the four examples. */
+/* Controls shared by the examples. */
 .task,
 .paper {
   container-type: inline-size;
@@ -8,7 +8,7 @@ fieldset {
   border: 0;
   min-inline-size: 0;
 }
-fieldset:not(#keys, #audit) {
+fieldset:not(#audit) {
   display: flex;
   flex-wrap: wrap;
   gap: 3px;
@@ -16,7 +16,7 @@ fieldset:not(#keys, #audit) {
   padding: 4px;
   border-radius: 0.52rem;
 }
-fieldset:not(#keys, #audit) label {
+fieldset:not(#audit) label {
   flex: 1 1 auto;
   display: flex;
 }
@@ -58,58 +58,20 @@ input[type='checkbox'] {
   flex-shrink: 0;
   cursor: pointer;
 }
-textarea,
-input[type='text'] {
-  border: 1px solid var(--edge);
-  border-radius: 5px;
-  padding: 0.76rem 0.82rem;
-  font-size: 1rem;
-  min-width: 0;
-  width: 100%;
-  background: var(--sheet);
-  line-height: 1.55;
-  caret-color: var(--ember);
-}
-textarea {
-  resize: vertical;
-  max-height: 32rem;
-  min-height: 7.5rem;
-  background: var(--code);
-  border-radius: 4px;
-  tab-size: 2;
-  display: block;
-}
 .task label,
-.phrase > span:first-child,
-#paste-area > label,
-#keys legend {
+.phrase > span:first-child {
   font-size: 0.94rem;
   font-weight: 620;
 }
-.filebar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  min-height: 2.625rem;
-}
-.filebar button,
-.query button,
 .actions details button,
-.csv-buttons button,
-.phrase button,
-.saved button {
+.phrase button {
   font: 570 0.91rem/1.4 var(--sans);
   text-decoration: underline;
   text-decoration-color: var(--edge);
   min-height: 2.625rem;
   text-align: left;
 }
-#copy-phrase,
-#keep,
-#cases-file,
-#save-schema {
+#copy-phrase {
   background: var(--ink);
   color: var(--sheet);
   border-radius: 5px;
@@ -118,20 +80,14 @@ textarea {
   font: 580 0.91rem/1.4 var(--sans);
   text-decoration: none;
 }
-:is(#copy-phrase, #keep, #cases-file, #save-schema):not(:disabled):hover {
+#copy-phrase:not(:disabled):hover {
   background: var(--ember);
   color: var(--surface);
 }
-:is(#copy-phrase, #keep, #cases-file, #save-schema):not(:disabled):active {
+#copy-phrase:not(:disabled):active {
   transform: translateY(1px);
 }
-:where(#paste-hint, .file-note, #edit-note, .saved small) {
-  color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.5;
-  margin-top: 1.05rem;
-}
-article[hidden] :is(.saved, .actions details > :not(summary)) {
+article[hidden] .actions details > :not(summary) {
   display: none;
 }
 article[hidden] .actions details {
@@ -412,323 +368,14 @@ article[hidden] .actions details {
     margin-top: 1.25rem;
   }
 }
-/* Routefinch */
-.controls,
-.phrase,
-#csv-intake-check .task fieldset {
+.phrase {
   margin-top: 1.55rem;
 }
-.query,
 .phrase > div {
   display: flex;
   align-items: center;
   gap: 0.95rem;
   margin-top: 0.45rem;
-}
-.presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1rem;
-  align-items: baseline;
-  margin-top: 0.2rem;
-}
-.presets button {
-  font: 500 0.8rem/1.5 var(--mono);
-  color: var(--muted);
-  text-decoration: underline;
-  min-height: 2.5rem;
-  text-decoration-color: var(--edge);
-}
-.presets button[aria-pressed='true'] {
-  text-decoration: none;
-  font-weight: 680;
-  color: var(--ink);
-}
-.presets button:hover {
-  color: var(--ember);
-}
-.verdict {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-top: 1rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-  color: var(--green);
-}
-.tracks {
-  width: 2.5rem;
-  height: auto;
-  flex: 0 0 auto;
-}
-.tracks .unrouted,
-.miss .routed,
-.miss .to {
-  stroke: var(--edge);
-}
-.miss .unrouted {
-  stroke: currentColor;
-}
-.tracks .origin {
-  fill: var(--surface);
-}
-.verdict.miss {
-  color: var(--red);
-}
-#route {
-  flex: 1 0 min(10rem, 70%);
-  min-width: 0;
-  font: 600 0.94rem/1.5 var(--mono);
-  overflow-wrap: anywhere;
-  letter-spacing: -0.015em;
-  white-space: pre-wrap;
-}
-#keep {
-  margin-inline-start: auto;
-}
-.rules,
-#rule-edit {
-  margin-top: 0.65rem;
-}
-.rules {
-  background: var(--code);
-  border-radius: 4px;
-  padding: 0.7rem 0;
-  font: 485 0.87rem/1.55 var(--mono);
-  overflow: auto;
-  max-height: 18rem;
-  white-space: pre-wrap;
-}
-.rules code {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.85rem;
-  padding: 0.62rem 0.8rem;
-  border-inline-start: 3px solid transparent;
-}
-.rules code::before {
-  content: attr(data-line);
-  display: inline-block;
-  min-width: 1.45em;
-  text-align: end;
-  color: var(--muted);
-  font-size: 0.9em;
-  font-weight: 425;
-}
-.rules .comment,
-.rules code:first-child:not(.matched):only-child:empty {
-  color: var(--muted);
-}
-.rules code.matched {
-  color: var(--green);
-  background-color: var(--green-bg);
-  border-inline-start-color: currentColor;
-  font-weight: 655;
-}
-.rules .matched::before {
-  color: inherit;
-}
-#rule-status {
-  margin-top: 1rem;
-  border-left: 3px solid var(--ember);
-  padding-left: 0.75rem;
-  white-space: pre-line;
-  max-height: 9rem;
-  overflow: auto;
-  font-size: 0.9rem;
-}
-.saved {
-  grid-column: 1/-1;
-  padding-block: 1.5rem 0.15rem;
-  border-top: 1px solid var(--line);
-  margin-top: 1.5rem;
-  overflow-wrap: anywhere;
-}
-.saved h4 {
-  font: 630 1.35rem/1.2 var(--display);
-  letter-spacing: -0.035em;
-}
-#case-count {
-  margin-top: 0.4rem;
-  color: var(--muted);
-}
-#cases {
-  padding: 0;
-  font-size: 0.92rem;
-}
-#cases li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
-  gap: 1rem;
-  align-items: baseline;
-  padding: 0.5rem 0;
-  border-block-start: 1px solid var(--line);
-}
-#cases .jump,
-#cases span {
-  font: 520 0.875rem/1.5 var(--mono);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-#cases .pass {
-  color: var(--green);
-}
-#cases .fail,
-#cases .review {
-  color: var(--red);
-}
-.saved small {
-  display: block;
-}
-@container (max-width:18rem) {
-  .task h3 {
-    font-size: 1.57rem;
-    overflow-wrap: anywhere;
-  }
-}
-@container (max-width:21.5rem) {
-  .rules {
-    font-size: 0.795rem;
-  }
-  .rules code {
-    padding: 0.55rem;
-    gap: 0.6rem;
-  }
-  .presets {
-    gap: 0 0.75rem;
-  }
-  .presets button {
-    font-size: 0.79rem;
-  }
-  #keep {
-    margin-left: 0;
-  }
-}
-@media (max-width: 51rem) {
-  .saved {
-    margin-top: 0;
-  }
-  #cases li {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.35rem;
-  }
-  #cases span {
-    grid-row: 2;
-    grid-column: 1/-1;
-  }
-}
-
-/* Rowdock */
-#stock {
-  border-collapse: collapse;
-  width: 100%;
-  text-align: left;
-  font-variant-numeric: tabular-nums;
-  margin-top: 0.45rem;
-  font-size: clamp(0.86rem, 3.4cqw, 1rem);
-}
-#stock td,
-#stock th {
-  padding: 0.85rem 0.65rem;
-  border-bottom: 1px solid var(--line);
-}
-#stock :is(td, th):last-child {
-  text-align: right;
-}
-#stock thead th {
-  color: var(--muted);
-  font-size: 0.875em;
-  font-weight: 565;
-}
-#stock tbody th {
-  color: var(--muted);
-  font: 450 0.85em/1.4 var(--mono);
-}
-#stock tr.duplicate {
-  background: light-dark(#efeaff, #39305a);
-  color: var(--purple);
-}
-#stock tr.duplicate :is(td, th) {
-  color: inherit;
-}
-#stock .duplicate td:not(:last-child) {
-  font-weight: 675;
-}
-#stock .duplicate th {
-  box-shadow: inset 3px 0 currentColor;
-}
-.key-note {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.3rem;
-}
-.key-note code {
-  background: var(--code);
-  color: var(--purple);
-  padding: 0.25rem 0.48rem;
-  border-radius: 3px;
-  font-size: 0.87rem;
-  font-weight: 575;
-}
-#inventory {
-  display: block;
-  font: 510 0.91rem/1.57 var(--mono);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  max-height: 14rem;
-  overflow: auto;
-  margin-top: 1rem;
-  border-inline-start: 3px solid currentColor;
-  padding: 0.55rem 0.95rem;
-  color: var(--green);
-}
-#inventory.error {
-  color: var(--purple);
-}
-#my-csv {
-  margin-top: 0.6rem;
-}
-#keys {
-  margin-top: 1.4rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.3rem;
-}
-#keys label {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: var(--control);
-  overflow-wrap: anywhere;
-  font: 500 0.86rem/1.4 var(--mono);
-}
-.csv-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  margin-top: 0.9rem;
-}
-@container (max-width:23rem) {
-  #stock td,
-  #stock th {
-    padding: 0.72rem 0.32rem;
-  }
-  #stock {
-    font-size: 0.85rem;
-  }
-}
-@container (max-width:16rem) {
-  #stock td,
-  #stock th {
-    padding-inline: 0.16rem;
-  }
-  #stock {
-    font-size: 0.8rem;
-  }
 }
 
 /* Inbox Run */
@@ -797,16 +444,12 @@ article[hidden] .actions details {
   text-decoration-thickness: 1.3px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .rules code,
-  #outcomes div,
-  #stock tr {
+  #outcomes div {
     transition: background-color 0.16s ease;
   }
 }
 @media (forced-colors: active) {
-  input[type='radio']:checked + span,
-  .matched,
-  .duplicate {
+  input[type='radio']:checked + span {
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }
@@ -824,8 +467,7 @@ article[hidden] .actions details {
   article .paper {
     margin-top: 1.25rem;
   }
-  article .actions,
-  .saved {
+  article .actions {
     margin-top: 1.2rem;
   }
   .task {
@@ -833,9 +475,7 @@ article[hidden] .actions details {
   }
 }
 @media (max-width: 38rem) {
-  .controls,
-  .phrase,
-  #csv-intake-check .task fieldset {
+  .phrase {
     margin-top: 1.2rem;
   }
   .task {
@@ -846,8 +486,7 @@ article[hidden] .actions details {
   }
 }
 @container (max-width:19rem) {
-  #static-copy-diff .paper fieldset,
-  #csv-intake-check .task fieldset {
+  #static-copy-diff .paper fieldset {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -858,16 +497,12 @@ article[hidden] .actions details {
   .policy-links a {
     font-size: 0.81rem;
   }
-  .presets {
-    gap: 0 0.65rem;
-  }
   .phrase > div {
     padding: 0.4rem 0.48rem;
   }
 }
 @container (max-width:15.25rem) {
-  #static-copy-diff .paper fieldset,
-  #csv-intake-check .task fieldset {
+  #static-copy-diff .paper fieldset {
     grid-template-columns: 1fr;
   }
   #outcomes {
@@ -896,67 +531,9 @@ article[hidden] .actions details {
   #policy i {
     display: none;
   }
-  .key-note {
-    font-size: 0.85rem;
-  }
-}
-@container (max-width:13rem) {
-  #stock tr {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    padding: 0.55rem;
-    border-bottom: 1px solid var(--line);
-    gap: 0.5rem 0.3rem;
-  }
-  #stock tr :is(td, th) {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.15rem;
-    border: 0;
-    padding: 0;
-  }
-  #stock tr th {
-    color: var(--muted);
-    box-shadow: none;
-  }
-  #stock .duplicate {
-    box-shadow: inset 3px 0 currentColor;
-  }
-  #stock tbody {
-    display: block;
-  }
-  #stock tbody tr :is(td, th) {
-    grid-column: 1/-1;
-  }
-  #stock thead,
-  #stock thead tr,
-  #stock thead th {
-    display: block;
-    padding: 0;
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  #stock tbody tr :is(td, th)::before {
-    content: attr(data-label);
-    font: 500 0.77rem/1.55 var(--sans);
-    color: var(--muted);
-  }
-  #stock .duplicate :is(td, th)::before {
-    color: inherit;
-  }
-  #stock {
-    display: block;
-  }
 }
 @container (max-width:12rem) {
   .phrase button,
-  #save-schema,
-  .presets button,
-  #keep,
   #copy-phrase,
   .policy-links a {
     overflow-wrap: anywhere;
@@ -965,16 +542,6 @@ article[hidden] .actions details {
   fieldset label {
     min-width: 0;
     overflow-wrap: anywhere;
-  }
-  .query label {
-    overflow-wrap: anywhere;
-  }
-  #route {
-    flex-basis: 100%;
-  }
-  .rules code {
-    padding-inline: 0.15rem;
-    gap: 0.22rem;
   }
 }
 
@@ -991,20 +558,11 @@ article[hidden] .actions details {
   #policy > a {
     padding-block: 0.66rem;
   }
-  .filebar {
-    min-height: 2rem;
-  }
   #audit label {
     min-height: 2.56rem;
     padding: 0.4rem 0;
   }
-  .verdict {
-    padding-top: 1rem;
-    margin-top: 0.65rem;
-  }
-  .controls,
-  .phrase,
-  #csv-intake-check .task fieldset {
+  .phrase {
     margin-top: 1rem;
   }
   #outcomes div {
