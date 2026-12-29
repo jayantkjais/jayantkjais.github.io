@@ -1,43 +1,94 @@
-import { setupScene } from './scene.js';
+import { setupPatches } from './patches.js';
+import { setupTheme } from './scene.js';
+import { setupInbox, setupPolicy } from './review.js';
 import { setupTable } from './inventory.js';
 import { checkRedirects } from './redirects/check.js';
 import { createPathChecker, isRequestPath } from './redirects/path-check.js';
 import { evaluateExpectations } from './redirects/expectations.js';
 
 const get = (id) => document.getElementById(id);
-const choices = [...document.querySelectorAll('.tools a[href^="#"]')];
+const choices = [...document.querySelectorAll('.tools a')];
 const examples = choices.map((link) => get(link.hash.slice(1)));
+const dock = document.querySelector('.tools');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let current = -1;
+let motion;
 
-function select(hash, focus = false) {
-  const active = choices.findIndex((item) => item.hash === hash);
-  if (active < 0 && document.body.classList.contains('ready')) return;
-  const index = Math.max(0, active);
+function select(hash, navigation = 'click') {
+  const requested = choices.findIndex((link) => link.hash === hash);
+  if (requested < 0 && current >= 0 && hash) return;
+  const index = Math.max(0, requested);
+  const previous = current;
+  current = index;
   choices.forEach((link, i) => {
-    if (index === i) link.setAttribute('aria-current', 'location');
+    const selected = i === index;
+    link.setAttribute('aria-selected', String(selected));
+    if (selected) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
-    examples[i].hidden = i !== index;
+    link.tabIndex = selected ? 0 : -1;
+    examples[i].hidden = !selected;
+    examples[i].inert = !selected;
   });
   document.body.classList.add('ready');
-  if (focus) {
-    const heading = examples[index].querySelector('h3');
-    heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
+  const tab = choices[index];
+  if (navigation === 'keyboard') tab.focus({ preventScroll: true });
+
+  // Anchor navigation should reveal the controls too. Switching projects in
+  // place must leave the selected tab under the user's finger.
+  if (navigation === 'link' && requested >= 0) {
+    dock.scrollIntoView({ block: 'start' });
   }
-  if (active >= 0) {
-    const target = window.matchMedia('(max-width: 719px)').matches ? examples[index] : get('tools');
-    const rect = target.getBoundingClientRect();
-    if (rect.top < 0 || rect.bottom > innerHeight) target.scrollIntoView({ block: 'start' });
+  motion?.cancel();
+  if (previous !== -1 && index !== previous && !reduced.matches) {
+    const paper = examples[index].querySelector('.paper');
+    const distance = previous < index ? 12 : -12;
+    motion = paper.animate?.(
+      [
+        { transform: 'translateX(' + distance + 'px)', opacity: 0.65 },
+        { transform: 'none', opacity: 1 },
+      ],
+      { duration: 200, easing: 'cubic-bezier(.2,.75,.35,1)' }
+    );
   }
 }
 
-for (const link of choices)
+function activate(link, source) {
+  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+  select(link.hash, source);
+}
+
+dock.setAttribute('role', 'tablist');
+choices.forEach((link, index) => {
+  const panel = examples[index];
+  link.setAttribute('role', 'tab');
+  link.setAttribute('aria-controls', panel.id);
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', link.id);
+  panel.tabIndex = 0;
   link.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    select(link.hash, event.detail === 0);
+    activate(link, 'click');
   });
-window.addEventListener('hashchange', () => select(location.hash));
+  link.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const last = choices.length - 1;
+    const keys = {
+      ArrowRight: index === last ? 0 : index + 1,
+      ArrowLeft: index === 0 ? last : index - 1,
+      Home: 0,
+      End: last,
+      ' ': index,
+    };
+    if (!Object.hasOwn(keys, event.key)) return;
+    event.preventDefault();
+    activate(choices[keys[event.key]], 'keyboard');
+  });
+});
+window.addEventListener('hashchange', () => select(location.hash, 'link'));
+reduced.addEventListener('change', () => {
+  if (reduced.matches) motion?.cancel();
+});
 
 const path = get('pathname');
 const editor = get('rule-edit');
@@ -304,10 +355,12 @@ function copyDiff() {
   const mode = document.querySelector('[name=diff]:checked').value;
   const policy = mode === 'returns';
   get('policy').hidden = !policy;
+  get('day-control').hidden = !policy;
+  get('diff-title').textContent = policy ? 'Can I still return it?' : 'What changed on the page?';
   get('delta').parentElement.hidden = policy;
   get('diff-intro').textContent = policy
-    ? 'A shop shortened its return window. Open any line to see it in the policy.'
-    : 'Compare two garden shop pages. Switch to the main text to skip the cookie banner and footer.';
+    ? 'A shop cut its return window in half. Slide through the days to see when the two policies disagree.'
+    : 'The garden shop changed one sentence. Compare the main text with the full page to see what the footer adds.';
   if (policy) {
     get('diff-command').textContent =
       "python3 -m static_copy_diff --html --title 'Returns and exchanges' examples/returns/published.html examples/returns/draft.html > review.html";
@@ -372,5 +425,12 @@ for (const item of document.querySelectorAll('[data-route]')) {
 }
 setupTable(download);
 copyDiff();
-setupScene();
+setupTheme();
+setupPolicy();
+setupInbox(download);
+setupPatches();
 select(location.hash);
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted && choices.some((link) => link.hash === location.hash))
+    dock.scrollIntoView({ block: 'start' });
+});

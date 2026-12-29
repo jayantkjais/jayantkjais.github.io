@@ -89,6 +89,10 @@ export function setupTable(download) {
     const custom = view === 'custom';
     table.hidden = get('csv-file').hidden = custom;
     get('paste-area').hidden = !custom;
+    get('key-note').hidden = get('stock-title').hidden = custom;
+    get('csv-intro').textContent = custom
+      ? 'Paste an export and choose the columns that identify a record. Your data stays here.'
+      : 'Two boxes can hold the same item. A repeated item and batch together point to a duplicate.';
     if (custom) return check();
     const duplicate = view === 'duplicate';
     const rows = table.querySelectorAll('tbody tr');
