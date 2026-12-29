@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jayantkjais.github.io/sitemap.xml

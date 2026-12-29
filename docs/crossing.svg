@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 355" role="img" aria-labelledby="title description">
+  <title id="title">Jayant Jaiswal · Open-source software</title>
+  <desc id="description">An electric train crosses a high viaduct above a river, between a hillside town and snow peaks.</desc>
+  <style>
+    :root {
+      --sky:#fbf7ee; --cloud:#fffdfa; --sun:#fa7548; --star:none;
+      --far:#e3e6dc; --snow:#fffefa; --ice:#b7d2d2; --crag:#739da7;
+      --ridge:#5a888b; --slope:#427575; --grove:#21595b; --fir:#102f35;
+      --brook:#8ec1c2; --rapid:#fbefd8; --sidings:#ffd99e; --lamp:#14363b;
+      --steel:#293d43; --rail:#637677; --coach:#fcf1db; --red:#d84b2d;
+      --glass:#22424b; --turf:#a3af73; --rock:#e6c58e; --wall:#f6dfb3;
+    }
+    @media (prefers-color-scheme:dark) {
+      #byline { fill:#f6f4ea; }
+      :root {
+        --sky:#121e30; --cloud:#202f46; --sun:#ffe4ac; --star:inline;
+        --far:#263b52; --snow:#cadce1; --ice:#6586a2; --crag:#375a76;
+        --ridge:#2c4b60; --slope:#203f51; --grove:#112e3b; --fir:#081c27;
+        --brook:#376380; --rapid:#a7cacb; --sidings:#feae5c; --lamp:#ffc566;
+        --steel:#091a2a; --rail:#486774; --coach:#9eb1bb; --red:#d95c44;
+        --glass:#ffce7b; --turf:#435d58; --rock:#536678; --wall:#768b91;
+      }
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      svg > #express { animation: coast 3.3s cubic-bezier(.22,.68,.38,1) both }
+      @keyframes coast { from { transform: translateX(-120px) } }
+    }
+  </style>
+  <defs>
+    <path id="fir" d="M0 0 -2 12 -5 20 -2 19 -7 30 -3 29 -10 39 -4 37 -11 49 -5 47 -14 61 -5 58 -13 70 -1 67 -1 79 2 79 2 67 13 70 6 60 14 62 5 48 11 50 5 38 10 40 3 28 8 31 3 19 5 20 2 11Z"/>
+    <path id="cedar" d="M0 0 1 9 5 14 3 14 10 21 3 20 5 24 13 30 4 29 3 32 10 36 17 41 8 40 2 39 3 44 15 50 21 55 13 55 2 51 6 58 20 65 24 71 13 70 2 65 2 73 22 82 9 82 2 79 2 100 -2 100 -1 79 -14 84 -22 82 -8 77 -2 70 -2 65 -13 70 -24 67 -14 65 -4 59 -2 51 -14 55 -20 53 -7 48 -1 42 -1 39 -9 42 -16 40 -6 36 -2 29 -11 31 -14 29 -6 26 -2 19 -9 22 -5 15 -1 10Z"/>
+    <g id="wood">
+      <use href="#fir" transform="translate(0 12) scale(.32)"/>
+      <use href="#fir" transform="translate(6 5) scale(.43)"/>
+      <use href="#fir" transform="translate(15 16) scale(.33)"/>
+      <use href="#fir" transform="translate(22 0) scale(.5)"/>
+      <use href="#fir" transform="translate(31 14) scale(.34)"/>
+      <use href="#fir" transform="translate(36 9) scale(.4)"/>
+      <use href="#fir" transform="translate(43 13) scale(.32)"/>
+      <use href="#fir" transform="translate(49 4) scale(.43)"/>
+      <use href="#fir" transform="translate(57 18) scale(.3)"/>
+      <path d="M-2 32 18 30 46 26 61 33V55H-2Z"/>
+    </g>
+    <g id="gable">
+      <path fill="var(--wall)" d="M0 0 18 -12 36 0V26H0Z"/>
+      <path fill="var(--slope)" d="M36 0H79V26H36Z"/>
+      <path fill="var(--red)" d="M-5 0 16 -15H63L84 0H33L17 -11 2 1Z"/>
+      <path fill="var(--steel)" d="M-5 0 17 -14 34 -1H84V2H33L17 -10 0 2H-5ZM15 -6H19V-1H15Z"/>
+      <path fill="var(--lamp)" d="M6 7H11V15H6ZM22 7H27V15H22ZM44 6H50V12H44ZM55 6H61V12H55ZM66 6H72V12H66Z"/>
+      <path d="M13 26V18H20V26M43 26V17H47V26M63 26V17H67V26" fill="var(--fir)"/>
+    </g>
+    <g id="strut" fill="none" stroke="var(--steel)">
+      <path stroke-width="3" d="M0 0H112V12H0ZM8 0 20 12 32 0 44 12 56 0 68 12 80 0 92 12 104 0"/>
+      <path stroke-width="3.5" d="M-10 14 -20 112M10 14 20 112M-12 36H12M-15 62H15M-18 90H18"/>
+      <path stroke-width="1.8" d="M-10 14 12 36 -15 62 18 90 -18 90 15 62 -12 36 10 14"/>
+      <path fill="var(--steel)" d="M-16 11H16L12 18H-12Z"/>
+    </g>
+    <g id="mast" fill="none" stroke="var(--steel)" stroke-width="1.5">
+      <path d="M0 0V-42M-4 -39H18L0 -28M0 -34H12"/>
+      <path stroke-width=".9" d="M0 -39Q56 -24 112 -39M0 -31H112M24 -34V-31M90 -34V-31"/>
+    </g>
+    <g id="coach">
+      <path fill="var(--steel)" d="M0 0H88V-6H0ZM1 -20H84L87 -17H-2Z"/>
+      <path fill="var(--coach)" d="M0 -18H86V-4H0Z"/>
+      <path fill="var(--red)" d="M0 -17H86V-7H0ZM0 -5H86V-3H0Z"/>
+      <path fill="var(--glass)" d="M3 -15H7V-10H3ZM12 -15H19V-10H12ZM22 -15H29V-10H22ZM32 -15H39V-10H32ZM42 -15H49V-10H42ZM52 -15H59V-10H52ZM62 -15H69V-10H62ZM72 -15H79V-10H72ZM81 -15H84V-10H81Z"/>
+      <path fill="var(--steel)" d="M5 2H18V-1H5ZM67 2H80V-1H67ZM14 -22H32V-20H14Z"/>
+    </g>
+    <path id="kite" d="M0 0Q9 -1 14 3 19 -5 30 -6 20 -3 15 7 9 2 0 0Z"/>
+  </defs>
+  <g id="range">
+    <path fill="var(--sky)" d="M0 0H1440V355H0Z"/>
+    <g fill="var(--rapid)" display="var(--star)">
+      <circle cx="47" cy="139" r="1.7"/><circle cx="224" cy="186" r="1.2"/><circle cx="510" cy="21" r="1.1"/><circle cx="658" cy="117" r="1.5"/><circle cx="731" cy="81" r="1"/><circle cx="825" cy="38" r="1.4"/><circle cx="937" cy="11" r="1.8"/><circle cx="1113" cy="56" r="1.5"/><circle cx="1336" cy="13" r="1.8"/><circle cx="1139" cy="17" r="1.1"/><circle cx="1432" cy="39" r="2"/>
+      <path d="M60 45l1 4 4 1-4 1-1 4-1-4-4-1 4-1ZM782 60l1 4 4 1-4 1-1 4-1-4-4-1 4-1ZM1250 43l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z"/>
+    </g>
+    <circle fill="var(--sun)" cx="973" cy="103" r="67"/>
+    <path fill="var(--cloud)" d="M674 107C712 97 725 107 737 95Q758 80 780 89C804 51 837 80 841 96L879 100H934L917 105H819L817 108ZM1093 61H1012L1018 57Q1056 58 1067 53T1090 53Q1107 48 1118 57L1160 60ZM821 133H888L904 128H1004L978 132H923L921 135H816ZM1314 82H1249Q1254 77 1271 78Q1283 65 1294 72Q1312 62 1325 77H1388L1380 82ZM387 199Q415 196 444 197Q454 192 469 194Q501 170 525 191Q541 185 553 194L612 197 607 199Z"/>
+    <path fill="var(--far)" d="M0 176 54 192 67 191 124 225 303 270 489 219 548 222 627 181 635 183 703 134 726 144 741 143 765 158 796 153 886 189 1114 106 1250 156 1413 78 1440 84V355H0Z"/>
+    <path fill="var(--ice)" d="M490 249 640 198 721 179 767 163 810 125 834 136 888 111 911 122 936 111 965 136 1008 104 1024 101 1048 78 1064 77 1100 37 1122 54 1136 50 1173 86 1189 80 1203 88 1222 81 1259 104 1281 96 1314 118 1331 111 1440 164V355H480Z"/>
+    <path fill="var(--snow)" d="M694 188 767 163 810 125 834 136 888 111 911 122 936 111 965 136 929 124 935 165 915 133 904 132 894 122 874 140 879 130 855 153 856 143 825 168 813 140 775 174 790 153 765 170ZM896 185 1008 104 1024 101 1048 78 1064 77 1100 37 1122 54 1136 50 1173 86 1189 80 1203 88 1222 81 1259 104 1281 96 1314 118 1282 106 1273 117 1255 109 1246 118 1225 92 1227 107 1208 101 1200 116 1187 87 1175 98 1144 72 1156 97 1135 65 1126 82 1109 64 1101 54 1097 94 1092 72 1060 120 1070 90 1037 119 1045 96 1014 110 996 135 1001 118 968 145Z"/>
+    <path fill="var(--crag)" d="M700 219 785 181 808 151 825 165 807 162 794 193 812 182 797 205ZM848 180 890 130 904 166 892 155 864 191 881 158ZM941 185 1001 142 978 174 1010 154 1057 108 1043 136 1054 130 1025 167 1056 143 1096 85 1102 96 1101 53 1116 86 1116 77 1134 115 1127 81 1134 69 1156 118 1154 104 1183 127 1177 106 1227 136 1221 108 1349 164V241H1041L1032 213 1014 209Z"/>
+    <path fill="var(--ice)" d="M1104 78 1118 114 1114 115 1131 136 1103 117 1109 113 1100 101ZM1090 108 1086 132 1062 152 1072 135 1065 136ZM1141 109 1158 135 1168 140 1160 142 1149 135Z"/>
+    <path fill="var(--ridge)" d="M0 202 86 229 142 237 178 249 284 276 421 262 543 241 614 217 691 208 769 177 777 179 826 161 850 169 870 166 911 184 949 182 1026 156 1044 158 1089 140 1152 156 1200 138 1265 150 1440 120V355H0Z"/>
+    <path fill="var(--slope)" d="M0 236 128 258 249 251 387 270 473 247 530 236 623 243 702 212 758 201 849 225 888 223 955 207 1024 202 1057 188 1123 180 1144 171 1172 171 1231 142 1261 144 1384 90 1440 105V355H0Z"/>
+    <g fill="var(--grove)">
+      <path d="M630 263 713 247 800 228 848 211 886 209 903 204 935 218 972 223 1032 211 1097 205 1174 173 1216 173 1291 133 1325 134 1440 97V296H583Z"/>
+      <use href="#wood" transform="translate(765 228) rotate(-13) scale(.47)"/>
+      <use href="#wood" transform="translate(792 219) rotate(-17) scale(.58)"/>
+      <use href="#wood" transform="translate(825 206) rotate(-12) scale(.48)"/>
+      <use href="#wood" transform="translate(852 197) rotate(-7) scale(.5)"/>
+      <use href="#wood" transform="translate(880 196) scale(.45)"/>
+      <use href="#wood" transform="translate(904 197) rotate(10) scale(.41)"/>
+      <use href="#wood" transform="translate(1131 183) rotate(-13) scale(.53)"/>
+      <use href="#wood" transform="translate(1160 164) scale(.77)"/>
+      <use href="#wood" transform="translate(1204 163) rotate(-16) scale(.64)"/>
+      <use href="#wood" transform="translate(1240 147) rotate(-22) scale(.57)"/>
+      <use href="#wood" transform="translate(1270 132) rotate(-18) scale(.84)"/>
+      <use href="#wood" transform="translate(1315 119) rotate(-14) scale(.78)"/>
+      <use href="#wood" transform="translate(1354 107) rotate(-18) scale(.9)"/>
+      <use href="#wood" transform="translate(1404 80) scale(.82)"/>
+    </g>
+    <g fill="var(--turf)">
+      <path d="M423 274 580 238 640 243 676 252 791 256 822 282 621 321Z"/>
+      <path d="M1117 213 1218 193 1270 158 1329 152 1355 166 1222 204 1141 216Z"/>
+    </g>
+    <path fill="var(--brook)" d="M752 267 1002 257 1164 289 1100 320 1082 355H391L751 293 811 287Z"/>
+    <path fill="var(--rapid)" d="M877 276H1013L971 279H889L923 286H903L865 280ZM815 296H939L902 298H817ZM1000 289H1070L1095 292H1007ZM725 311H886L841 315H712ZM958 326H1023L1005 328H957L942 332H835L876 329H941ZM652 342H802L780 345H663ZM820 348H1018L975 351H823Z"/>
+    <path fill="var(--slope)" d="M453 307 765 276 877 281 762 294 673 310 694 320 604 336 493 355H256ZM1019 266 1208 246 1212 348 1042 355 1098 302 1041 294 1115 285Z"/>
+    <g fill="var(--fir)">
+      <use href="#kite" transform="translate(732 88) scale(.62)"/>
+      <use href="#kite" transform="translate(704 70) scale(.45)"/>
+      <use href="#kite" transform="translate(684 93) scale(.38)"/>
+      <use href="#kite" transform="translate(758 67) scale(.37)"/>
+    </g>
+    <g transform="translate(306 249)">
+      <use href="#strut"/><use href="#strut" x="112"/><use href="#strut" x="224"/>
+      <use href="#strut" x="336"/><use href="#strut" x="448"/><use href="#strut" x="560"/>
+      <use href="#strut" x="672"/><use href="#strut" x="784"/><use href="#strut" x="896"/>
+      <path fill="var(--steel)" d="M-50 -4H1050V0H-50Z"/>
+      <path fill="var(--rail)" d="M0 1H1020V3H0Z"/>
+      <g transform="translate(0 -3)">
+        <use href="#mast"/><use href="#mast" x="112"/><use href="#mast" x="224"/>
+        <use href="#mast" x="336"/><use href="#mast" x="448"/><use href="#mast" x="560"/>
+        <use href="#mast" x="672"/><use href="#mast" x="784"/><use href="#mast" x="896"/>
+      </g>
+    </g>
+  </g>
+  <g id="express">
+    <g transform="translate(604 244)">
+      <use href="#coach"/><use href="#coach" x="88"/><use href="#coach" x="176"/>
+      <use href="#coach" x="264"/>
+      <path fill="var(--steel)" d="M352 0V-21H395L406 -16 412 -3V0ZM355 2V-6H367V2ZM394 2V-6H407V2Z"/>
+      <path fill="var(--red)" d="M353 -18H399L406 -15 411 -4H353Z"/>
+      <path fill="var(--coach)" d="M353 -9H396L403 -14 407 -14 409 -10 398 -6H353Z"/>
+      <path fill="var(--glass)" d="M357 -16H361V-11H357ZM391 -16H398V-11H391ZM401 -16H406L408 -12H404Z"/>
+      <path d="M366 -15H383M366 -13H383M366 -11H383M360 -21 375 -29 367 -23 383 -21M367 -29H380" stroke="var(--steel)" fill="none" stroke-width="1.25"/>
+      <path fill="var(--sidings)" d="M408 -9H411V-6H408Z"/>
+      <path display="var(--star)" d="M411 -9 450 -14V-2L411 -6Z" fill="#fcdf9d" opacity=".32"/>
+    </g>
+  </g>
+  <g id="valley">
+    <path fill="var(--grove)" d="M0 229 62 218 175 240 211 237 288 245 319 243 367 256 413 250 509 268 543 289 693 330 765 355H0Z"/>
+    <g fill="var(--grove)">
+      <use href="#wood" transform="translate(10 210) scale(.77)"/>
+      <use href="#wood" transform="translate(51 204) rotate(7) scale(.79)"/>
+      <use href="#wood" transform="translate(98 212) rotate(6) scale(.68)"/>
+      <use href="#wood" transform="translate(137 221) rotate(5) scale(.66)"/>
+      <use href="#wood" transform="translate(331 232) scale(.69)"/>
+      <use href="#wood" transform="translate(364 238) scale(.57)"/>
+      <use href="#wood" transform="translate(407 231) rotate(10) scale(.76)"/>
+      <use href="#wood" transform="translate(449 240) rotate(10) scale(.7)"/>
+      <use href="#wood" transform="translate(494 242) rotate(17) scale(.87)"/>
+      <use href="#wood" transform="translate(539 275) rotate(14) scale(.63)"/>
+      <use href="#wood" transform="translate(573 288) rotate(12) scale(.7)"/>
+      <use href="#wood" transform="translate(612 303) rotate(13) scale(.8)"/>
+    </g>
+    <path fill="var(--turf)" d="M0 246 142 247 243 256 325 248 466 267 505 308 620 328 508 355H0Z"/>
+    <g>
+      <use href="#gable" transform="translate(83 247) scale(.67)"/>
+      <use href="#gable" transform="translate(142 253) scale(.54)"/>
+      <use href="#gable" transform="translate(179 246) scale(.72)"/>
+      <use href="#gable" transform="translate(293 238) scale(.49)"/>
+      <use href="#gable" transform="translate(336 254) scale(.49)"/>
+      <use href="#gable" transform="translate(371 257) scale(.58)"/>
+      <use href="#gable" transform="translate(418 259) scale(.45)"/>
+      <path fill="var(--fir)" d="M225 264V241L239 233H295L310 241V264Z"/>
+      <path fill="var(--wall)" d="M228 257V242L241 236H271V257Z"/>
+      <path fill="var(--steel)" d="M254 242V217L263 204 272 217V241Z"/>
+      <path fill="var(--rock)" d="M255 219H264V247H255Z"/>
+      <path fill="var(--red)" d="M218 242 238 231H253L259 232H300L315 242ZM251 218 263 201 276 218Z"/>
+      <path stroke="var(--fir)" stroke-width="1.7" d="M263 208V193M252 218H274M259 230V223M231 246V254M237 246V254M243 246V254M249 246V254M257 246V254"/>
+      <path fill="var(--lamp)" d="M278 246H283V254H278ZM288 246H293V254H288ZM298 246H303V254H298Z"/>
+    </g>
+    <path fill="var(--grove)" d="M105 264Q254 258 313 267L374 286 410 286 445 275 453 302 396 310 231 285Z"/>
+    <path fill="var(--rock)" d="M248 260 277 267 239 282 311 282 399 307 345 288 270 277 286 266Z"/>
+    <path fill="var(--slope)" d="M0 276 93 292 234 269 345 290 515 315 559 343 686 355H0Z"/>
+    <g fill="var(--fir)">
+      <use href="#cedar" transform="translate(374 228) scale(.63)"/>
+      <use href="#cedar" transform="translate(387 217) scale(.76)"/>
+      <use href="#cedar" transform="translate(410 247) scale(.5)"/>
+      <use href="#fir" transform="translate(238 241) scale(.7)"/>
+      <use href="#fir" transform="translate(176 224) scale(.62)"/>
+      <use href="#fir" transform="translate(196 215) scale(1.03)"/>
+    </g>
+    <g>
+      <use href="#gable" transform="translate(169 291) scale(.84)"/>
+      <use href="#gable" transform="translate(246 294) scale(.86)"/>
+      <use href="#gable" transform="translate(300 289) scale(.63)"/>
+      <use href="#gable" transform="translate(382 306) scale(.82)"/>
+      <use href="#gable" transform="translate(452 313) scale(.6)"/>
+    </g>
+    <path fill="var(--grove)" d="M1001 344 1071 310 1126 285 1152 272 1217 225 1282 201 1340 193 1440 157V355H930Z"/>
+    <g fill="var(--grove)">
+      <use href="#wood" transform="translate(1044 302) rotate(-19) scale(.82)"/>
+      <use href="#wood" transform="translate(1080 281) rotate(-18) scale(.69)"/>
+      <use href="#wood" transform="translate(1113 267) rotate(-15) scale(.79)"/>
+      <use href="#wood" transform="translate(1143 236) rotate(-20) scale(.99)"/>
+      <use href="#wood" transform="translate(1187 193) rotate(-7) scale(1.3)"/>
+      <use href="#wood" transform="translate(1250 196) rotate(-8) scale(.9)"/>
+    </g>
+    <path fill="var(--turf)" d="M1202 248 1291 211 1353 192 1298 217 1276 218 1260 235ZM1091 314 1133 286 1225 246 1191 278Z"/>
+    <path fill="var(--fir)" d="M0 258 63 257 118 288 209 313 281 310 324 322 408 315 530 351 646 355H0ZM936 355 1039 345 1094 325 1133 322 1170 296 1204 302 1284 240 1332 245 1440 186V355Z"/>
+    <g fill="var(--fir)">
+      <use href="#cedar" transform="translate(24 83) scale(2.2)"/>
+      <use href="#cedar" transform="translate(65 162) scale(1.4)"/>
+      <use href="#cedar" transform="translate(101 211) scale(1.2)"/>
+      <use href="#cedar" transform="translate(139 207) scale(1.37)"/>
+      <use href="#fir" transform="translate(159 255) scale(1.15)"/>
+      <use href="#fir" transform="translate(203 263) scale(.8)"/>
+      <use href="#wood" transform="translate(213 272) scale(1.2)"/>
+      <use href="#wood" transform="translate(283 292) scale(1)"/>
+      <use href="#wood" transform="translate(325 296) scale(.85)"/>
+      <use href="#wood" transform="translate(367 278) scale(1.38)"/>
+      <use href="#wood" transform="translate(444 303) rotate(10) scale(1.1)"/>
+      <use href="#fir" transform="translate(479 244) scale(1.4)"/>
+      <use href="#fir" transform="translate(505 264) scale(1.28)"/>
+      <use href="#fir" transform="translate(544 299) scale(.78)"/>
+      <use href="#fir" transform="translate(1110 288) scale(.72)"/>
+      <use href="#fir" transform="translate(1134 256) scale(1.04)"/>
+      <use href="#cedar" transform="translate(1166 204) scale(1.44)"/>
+      <use href="#cedar" transform="translate(1199 228) scale(1.1)"/>
+      <use href="#fir" transform="translate(1221 200) scale(1.26)"/>
+      <use href="#fir" transform="translate(1246 163) scale(1.79)"/>
+      <use href="#cedar" transform="translate(1288 109) scale(1.71)"/>
+      <use href="#cedar" transform="translate(1334 127) scale(1.35)"/>
+      <use href="#cedar" transform="translate(1381 25) scale(2.79)"/>
+      <use href="#cedar" transform="translate(1445 -12) scale(2.5)"/>
+    </g>
+  </g>
+  <!-- The standalone drawing doubles as the GitHub profile masthead. The
+       interactive site reuses the three landscape layers above. -->
+  <g fill="var(--fir)" font-family="system-ui, -apple-system, Arial, sans-serif" id="byline">
+    <text x="102" y="109" font-size="81" letter-spacing="-3.5" font-weight="720">Jayant Jaiswal</text>
+    <text x="107" y="161" font-size="31" letter-spacing="-.4" font-weight="460">Open-source developer tools</text>
+  </g>
+</svg>

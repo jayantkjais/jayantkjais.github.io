@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="title">
+  <title id="title">A pair of matching rows in a folded inventory sheet</title>
+  <style>
+    @media (prefers-reduced-motion:no-preference){
+      #second {animation: pair .72s ease-out .18s backwards}
+      @keyframes pair {from{transform:translateY(-16px)}}
+    }
+  </style>
+  <path d="M13 11a5 5 0 0 1 5-5h45l19 19v59a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5Z" fill="#453471"/>
+  <path d="M63 6v14a5 5 0 0 0 5 5h14" fill="#ac9ded"/>
+  <path d="M24 21h22" stroke="#ebe6ff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M24 35h50M24 51h50M24 67h50M39 35v43M59 35v43" fill="none" stroke="#c3b9f0" stroke-width="2"/>
+  <path d="M10 35h62v11H10l-5-5.5Z" fill="#ffbe63"/>
+  <path id="second" d="M10 67h62v11H10l-5-5.5Z" fill="#ffbe63"/>
+  <path d="M39 35v11m20-11v11M39 67v11m20-11v11" stroke="#67471e" stroke-width="2"/>
+  <path d="M78 40h11v33H78" fill="none" stroke="#ee9738" stroke-width="4" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <title>Jayant Jaiswal · Open-source tools for data imports and website releases</title>
+    <meta
+      name="description"
+      content="Try Jayant Jaiswal’s open-source tools for validating CSV imports, testing Cloudflare Pages redirect rules and reviewing HTML text changes. Includes real examples and GitHub source."
+    />
+    <meta property="og:title" content="Jayant Jaiswal · Open-source tools" />
+    <meta
+      property="og:description"
+      content="Trace a redirect, spot a duplicate row, or review a copy change before you deploy."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta property="og:url" content="https://jayantkjais.github.io/" />
+    <meta property="og:image" content="https://jayantkjais.github.io/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Jayant Jaiswal’s open-source projects, below a railway crossing in the mountains."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://jayantkjais.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="mark.svg" />
+    <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="line.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#tools">Skip to examples</a>
+    <header>
+      <a class="brand" href="./" aria-label="jayantkjais, home"
+        ><img alt="" src="mark.svg" width="46" height="42" /><span>jayantkjais</span></a
+      >
+      <nav aria-label="Main">
+        <a href="#tools">Projects</a>
+        <a href="#patches">Patches</a>
+        <a href="https://github.com/jayantkjais" class="gh"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+        <button hidden id="night" type="button" aria-label="Night mode" aria-pressed="false">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path class="moon" d="M20.8 14a9 9 0 0 1-11-11 9.1 9.1 0 1 0 11 11Z" />
+            <g class="sun">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+              />
+            </g>
+          </svg>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="byline">
+        <div class="bio">
+          <h1 id="byline">Jayant Jaiswal</h1>
+          <p>
+            I write open-source tools for the last checks before a website goes live. Try one below.
+          </p>
+        </div>
+        <div class="panorama" aria-hidden="true">
+          <svg class="passage" viewBox="0 0 1440 355" width="1440" height="355" focusable="false">
+            <use href="crossing.svg#range"></use>
+            <defs>
+              <clipPath id="track"><path d="M294 206H1262V250H294Z"></path></clipPath>
+            </defs>
+            <g clip-path="url(#track)"><use href="crossing.svg#express" class="express"></use></g>
+            <use href="crossing.svg#valley"></use>
+          </svg>
+        </div>
+        <button id="ride" type="button" aria-label="Run the train across the bridge" hidden>
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 13V6Q4 3 8 3H12Q16 3 16 6V13Z M4 8H16 M10 3V8 M7 13l-4 5M13 13l4 5M5 16h10"
+            />
+            <path stroke-width="2" d="M6 10.5h2m4 0h2" />
+          </svg>
+          <span>Run train</span>
+        </button>
+      </section>
+      <section id="tools" aria-labelledby="tool-title">
+        <div class="desk">
+          <div class="index">
+            <h2 id="tool-title">Projects</h2>
+            <nav aria-label="Choose a tool" class="tools">
+              <a href="#pages-redirect-check" aria-current="location"
+                ><img src="icons/pages-redirect-check.svg" width="40" height="40" alt="" /><span
+                  ><b>Routefinch</b><small>Trace a redirect</small></span
+                ></a
+              >
+              <a href="#csv-intake-check"
+                ><img src="icons/csv-intake-check.svg" width="40" height="40" alt="" /><span
+                  ><b>Rowdock</b><small>Find a duplicate</small></span
+                ></a
+              >
+              <a href="#static-copy-diff"
+                ><img src="icons/static-copy-diff.svg" width="40" height="40" alt="" /><span
+                  ><b>Textwake</b><small>Compare two pages</small></span
+                ></a
+              >
+              <a href="https://jayantkjais.github.io/contact-form-checklist/"
+                ><img src="icons/contact-form-checklist.svg" width="40" height="40" alt="" /><span
+                  ><b>Inbox Run</b><small>Test a contact form</small></span
+                ></a
+              >
+            </nav>
+          </div>
+          <div class="showcase">
+            <article id="pages-redirect-check" aria-labelledby="pages-title">
+              <div class="topline">
+                <h3 id="pages-title">Where does this URL go?</h3>
+                <a href="https://github.com/jayantkjais/pages-redirect-check">Source ↗</a>
+              </div>
+              <p>
+                Try a path from the school’s old site. Save its destination, then change a
+                Cloudflare Pages rule and check it again.
+              </p>
+              <div class="controls">
+                <label for="pathname">Request path</label>
+                <div class="query">
+                  <input
+                    id="pathname"
+                    type="text"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    maxlength="512"
+                    value="/old-news/2024"
+                  /><button id="restore">Reset</button>
+                </div>
+              </div>
+              <div class="presets" aria-label="Example paths" role="group" hidden>
+                <button type="button" data-route="/admissions">/admissions</button>
+                <button type="button" data-route="/term-dates">/term-dates</button>
+                <button type="button" data-route="/old-news/2024">/old-news/2024</button>
+              </div>
+              <div class="verdict">
+                <svg
+                  viewBox="0 0 48 36"
+                  width="44"
+                  height="33"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                  class="tracks"
+                >
+                  <path class="unrouted" d="M5 18H14C25 18 22 29 33 29H43"></path>
+                  <path class="routed" d="M5 18H14C25 18 22 7 33 7H43"></path>
+                  <circle cx="5" cy="18" r="3" class="origin"></circle>
+                  <path class="to" d="M38 3L44 7 38 11"></path>
+                </svg>
+                <output for="pathname rule-edit" id="route">301 redirect to /news/2024</output>
+                <button id="keep" hidden>Save as test</button>
+              </div>
+              <div class="filebar">
+                <label for="rule-edit" id="file-label">_redirects</label>
+                <button type="button" id="edit" aria-controls="rule-edit" hidden>Edit rules</button>
+              </div>
+              <div class="rules" id="rule-list">
+                <code data-line="1"># Example school website redirects</code>
+                <code data-line="2">/admissions /enrolment 301</code>
+                <code data-line="3">/term-dates /families/calendar 302</code>
+                <code data-line="4">/old-news/* /news/:splat 301</code>
+              </div>
+              <textarea
+                id="rule-edit"
+                rows="5"
+                aria-describedby="edit-note"
+                spellcheck="false"
+                autocorrect="off"
+                autocapitalize="none"
+                hidden
+              ></textarea>
+              <p id="edit-note" hidden>
+                Edits stay in this tab. Preview up to 16,000 characters and 2,100 lines. Reset
+                restores the sample.
+              </p>
+              <div id="rule-status" role="status" hidden></div>
+              <section class="saved" id="case-list" aria-labelledby="case-title" hidden>
+                <h4 id="case-title">Saved tests</h4>
+                <p id="case-count" role="status"></p>
+                <ol id="cases"></ol>
+                <button id="cases-file">Download routes.json</button>
+                <small
+                  >Saved in this tab until you reload. Reset restores the example rules and keeps
+                  your tests.</small
+                >
+              </section>
+              <div class="actions">
+                <details>
+                  <summary>Run locally</summary>
+                  <pre><code id="route-command">node bin/pages-redirect-check.js --path /old-news/2024 examples/_redirects</code></pre>
+                </details>
+                <a
+                  id="rule-file"
+                  href="https://github.com/jayantkjais/pages-redirect-check/blob/main/examples/_redirects"
+                  >Example file</a
+                >
+                <button type="button" id="save-rules" hidden>Download _redirects</button>
+              </div>
+            </article>
+            <article id="csv-intake-check" aria-labelledby="csv-title">
+              <div class="topline">
+                <h3 id="csv-title">Is this a duplicate?</h3>
+                <a href="https://github.com/jayantkjais/csv-intake-check">Source ↗</a>
+              </div>
+              <p>
+                An item can appear in several batches. Match the item and batch together to catch a
+                repeated row.
+              </p>
+              <fieldset>
+                <legend>Inventory export</legend>
+                <label
+                  ><input type="radio" name="csv" value="duplicate" checked /><span
+                    >Duplicate</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="csv" value="corrected" /><span>Corrected</span></label
+                >
+                <label hidden id="custom-tab"
+                  ><input type="radio" name="csv" value="custom" /><span>Paste CSV</span></label
+                >
+              </fieldset>
+              <section id="paste-area" hidden aria-label="Check your CSV">
+                <label for="my-csv">Paste a comma-separated table with column names</label>
+                <textarea
+                  id="my-csv"
+                  rows="5"
+                  spellcheck="false"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  aria-describedby="paste-hint"
+                ></textarea>
+                <p id="paste-hint">
+                  Up to 50,000 characters, 64 columns and 1,000 records. Your rows stay in this tab.
+                  Only the column names and key selection go in the schema.
+                </p>
+                <fieldset id="keys"><legend>Which columns identify a row?</legend></fieldset>
+                <div class="csv-buttons">
+                  <button id="save-schema" type="button">Download schema.json</button>
+                  <button id="clear-csv" type="button">Clear</button>
+                </div>
+              </section>
+              <table id="stock">
+                <thead>
+                  <tr>
+                    <th>Line</th>
+                    <th>Item</th>
+                    <th>Batch</th>
+                    <th>Quantity</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">2</th>
+                    <td>notebook</td>
+                    <td>blue</td>
+                    <td>15</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3</th>
+                    <td>notebook</td>
+                    <td>green</td>
+                    <td>8</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">4</th>
+                    <td>notebook</td>
+                    <td>blue</td>
+                    <td>15</td>
+                  </tr>
+                </tbody>
+              </table>
+              <output id="inventory"
+                >line 4: duplicate_key: Key duplicates record starting on line 2.</output
+              >
+              <div class="actions">
+                <details>
+                  <summary>Run locally</summary>
+                  <pre><code id="csv-command">python3 csv_intake_check.py examples/inventory-duplicate.csv --key item --key batch</code></pre>
+                </details>
+                <a
+                  id="csv-file"
+                  href="https://github.com/jayantkjais/csv-intake-check/blob/main/examples/inventory-duplicate.csv"
+                  >Example file</a
+                >
+              </div>
+            </article>
+            <article id="static-copy-diff" aria-labelledby="diff-title">
+              <div class="topline">
+                <h3 id="diff-title">Which words changed?</h3>
+                <a href="https://github.com/jayantkjais/static-copy-diff">Source ↗</a>
+              </div>
+              <p id="diff-intro">
+                A shop shortened its return window. Open any line to see it in the policy.
+              </p>
+              <fieldset>
+                <legend>Compare text</legend>
+                <label
+                  ><input type="radio" name="diff" value="returns" checked /><span
+                    >Return policy</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="diff" value="focus" /><span>Main text</span></label
+                >
+                <label><input type="radio" name="diff" value="all" /><span>Whole page</span></label>
+              </fieldset>
+              <section id="policy" aria-label="Three changes to the return policy">
+                <a href="examples/returns.html#change-1"
+                  ><span><small>Line 3</small>Return window</span><del>30 days</del
+                  ><i aria-hidden="true">→</i><ins>14 days</ins></a
+                >
+                <a href="examples/returns.html#change-2"
+                  ><span><small>Line 4</small>Free return shipping over</span><del>$75</del
+                  ><i aria-hidden="true">→</i><ins>$99</ins></a
+                >
+                <a href="examples/returns.html#change-3"
+                  ><span><small>Line 6</small>Refund time</span><del>5 business days</del
+                  ><i aria-hidden="true">→</i><ins>7 business days</ins></a
+                >
+                <div class="policy-links">
+                  <a href="examples/returns.html">Open report ↗</a
+                  ><a href="examples/returns.html" download="returns.html">Download HTML</a>
+                </div>
+              </section>
+              <pre class="diff"><code id="delta" role="status"> Welcome to the garden
+-Explore our seasonal collection.
++Explore our spring collection.</code></pre>
+              <div class="actions">
+                <details>
+                  <summary>Run locally</summary>
+                  <pre><code id="diff-command">python3 -m static_copy_diff --include main --exclude .cookie-banner examples/before.html examples/after.html</code></pre>
+                </details>
+                <a href="https://github.com/jayantkjais/static-copy-diff/tree/main/examples"
+                  >Example files</a
+                >
+              </div>
+            </article>
+            <noscript
+              >Interactive controls need JavaScript. The examples and repository links above are
+              available without it.</noscript
+            >
+          </div>
+        </div>
+      </section>
+      <section id="patches" aria-labelledby="patch-title">
+        <div class="headline">
+          <h2 id="patch-title">Patches</h2>
+          <a
+            href="https://github.com/pulls?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Ajayantkjais+-user%3Ajayantkjais"
+            >All merged PRs <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <p>Six bugs I’ve worked on in other projects. Open a row for the example and the fix.</p>
+        <details class="patch">
+          <summary>
+            <strong>Vim Table Mode</strong><span>Keep commas inside the right CSV cell</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <a href="https://github.com/dhruvasagar/vim-table-mode/pull/254"
+              >Merged PR #254 <span aria-hidden="true">↗</span></a
+            >
+            <div>
+              <pre><code>"York, PA, USA",24</code></pre>
+              <p>
+                A quoted city can contain several commas. Tableize used to split a field like this
+                or join two numbers that used apostrophes as separators. The fix recognizes quotes
+                at field boundaries and changes only the commas between fields.
+              </p>
+            </div>
+          </div>
+        </details>
+        <details class="patch">
+          <summary>
+            <strong>kin-openapi</strong><span>Keep a path alias when upgrading an API spec</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <a href="https://github.com/getkin/kin-openapi/pull/1547"
+              >Merged PR #1547 <span aria-hidden="true">↗</span></a
+            >
+            <div>
+              <pre><code>{"$ref":"#/paths/~1current~1items"}</code></pre>
+              <p>
+                A Swagger 2 path can point to another entry in the same document. Converting it to
+                OpenAPI 3 used to leave the alias empty. Keeping the local reference lets the
+                resolver find its operations.
+              </p>
+            </div>
+          </div>
+        </details>
+        <details class="patch">
+          <summary>
+            <strong>tmuxinator</strong><span>Complete a project path in Bash</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <a href="https://github.com/tmuxinator/tmuxinator/pull/1036"
+              >Merged PR #1036 <span aria-hidden="true">↗</span></a
+            >
+            <div>
+              <pre><code>tmuxinator start --project-config ./configs/</code></pre>
+              <p>
+                Pressing Tab here offered no files. Bash now completes the path, including
+                directories with spaces. The fix also covers the short flag and the stop and debug
+                commands.
+              </p>
+            </div>
+          </div>
+        </details>
+        <details class="patch">
+          <summary>
+            <strong>Cascadia</strong><span>Match the browser’s choice of selected option</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <a href="https://github.com/andybalholm/cascadia/pull/115"
+              >Merged PR #115 <span aria-hidden="true">↗</span></a
+            >
+            <div>
+              <pre><code>&lt;select size=" 2 "&gt;&lt;option&gt;Tea&lt;/option&gt;&lt;/select&gt;</code></pre>
+              <p>
+                The selector engine read a padded size as one and could match an unselected first
+                option. Reading the initial integer makes this two-row list behave like the browser
+                when matching option:checked.
+              </p>
+            </div>
+          </div>
+        </details>
+        <details class="patch">
+          <summary>
+            <strong>VimTeX</strong><span>Stop skipping citations with spaces in the option</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <a href="https://github.com/lervag/vimtex/pull/3342"
+              >Merged PR #3342 <span aria-hidden="true">↗</span></a
+            >
+            <div>
+              <pre><code>\cite[23 note 3]{command}</code></pre>
+              <p>
+                The next-command text object jumped past a citation when there were spaces inside
+                the brackets. It now selects the citation, including when a command has several
+                optional arguments.
+              </p>
+            </div>
+          </div>
+        </details>
+        <details class="patch">
+          <summary>
+            <strong>Vim Airline</strong><span>Refresh the tabline for an inactive split</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <a href="https://github.com/vim-airline/vim-airline/pull/2780"
+              >Merged PR #2780 <span aria-hidden="true">↗</span></a
+            >
+            <div>
+              <pre><code>:call setbufline(other_buffer, 1, "Updated")</code></pre>
+              <p>
+                Editing the other split could leave the tabline showing the file as clean. The cache
+                now checks the modified state of each displayed buffer, even if the cursor never
+                moves.
+              </p>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a href="https://github.com/jayantkjais">@jayantkjais ↗</a
+      ><a href="https://github.com/jayantkjais/jayantkjais.github.io/tree/main/docs"
+        >Site source ↗</a
+      >
+    </footer>
+  </body>
+</html>
