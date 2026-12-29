@@ -10,18 +10,11 @@ Open [localhost on port 8080](http://127.0.0.1:8080). No build or package instal
 
 ## What runs in your browser
 
-- **Textwake** replays the change between two [HTML pages](https://github.com/jayantkjais/static-copy-diff/tree/main/examples), with or without the surrounding text. [The policy example](examples/returns.html) is a self-contained HTML report produced by the CLI.
-- **Inbox Run** generates a random phrase to put in a test message you send yourself. Check the seven steps and save a plain-text record with the completion times. Reset can be undone until you change the new checklist.
-
-The project tabs share one workspace. Use the arrow keys, Home or End to switch tabs. Each tool keeps its state until you reload. A link to a project opens the sample data. Nothing you paste is included in the URL.
-
-Run the local command in each code example from that tool’s checkout to compare the output. Use the project links to share a specific example. Edited rules stay in memory until you reload or reset.
-
-The site uses local scripts, keeps the values you enter in memory, and includes no analytics. The fonts are [Bricolage Grotesque](fonts/bricolage-OFL.txt), [Public Sans](fonts/public-sans-OFL.txt) and [JetBrains Mono](fonts/jetbrains-mono-OFL.txt). The report embeds Figtree with its license. All four use the SIL Open Font License. The [site](../LICENSE) uses the MIT license.
+The site uses local scripts, keeps the values you enter in memory, and includes no analytics. The fonts are [Bricolage Grotesque](fonts/bricolage-OFL.txt), [Public Sans](fonts/public-sans-OFL.txt) and [JetBrains Mono](fonts/jetbrains-mono-OFL.txt). All three use the SIL Open Font License. The [site](../LICENSE) uses the MIT license.
 
 ## Local checks
 
-From the repository root, run `node --test tests/*.test.mjs` with Node.js 22 or newer. The tests cover report links, policy cutoffs, delivery checks, and navigation.
+From the repository root, run `node --test tests/*.test.mjs` with Node.js 22 or newer. The tests cover navigation, sample outputs and pull request links.
 
 ## Where the patch examples come from
 

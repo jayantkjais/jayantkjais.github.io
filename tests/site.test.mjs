@@ -6,25 +6,12 @@ const origin = new URL('../docs/', import.meta.url);
 const html = await readFile(new URL('index.html', origin), 'utf8');
 const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), ([, id]) => id);
 
-test('project links and page anchors are unique and resolve', () => {
+test('page anchors are unique and resolve', () => {
   assert.equal(ids.length, new Set(ids).size);
   for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g)) {
     assert(ids.includes(anchor), anchor);
   }
-  const tabs = [...html.matchAll(/id="choose-([^"]+)"\s+href="#([^"]+)"/g)];
-  const panelIds = [...html.matchAll(/<article id="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(panelIds, ['static-copy-diff', 'contact-form-checklist']);
-  assert.deepEqual(
-    tabs.map((m) => m[1]),
-    panelIds
-  );
-  assert.deepEqual(
-    tabs.map((m) => m[2]),
-    panelIds
-  );
-  for (const id of panelIds) {
-    assert(html.includes('href="https://github.com/jayantkjais/' + id + '"'), id);
-  }
+  assert.ok(ids.includes('patches'));
 });
 
 test('the portfolio can be served without an asset CDN or an account path', async () => {

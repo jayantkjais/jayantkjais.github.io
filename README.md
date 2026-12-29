@@ -1,15 +1,8 @@
 # Jayant Jaiswal
 
-[Open the portfolio](https://jayantkjais.github.io/) · [Eight merged fixes](https://jayantkjais.github.io/#patches) · [How the demos work](docs/README.md)
-
-Would the shop take back a purchase on day 21? Move the slider to compare a published return policy with a shorter draft. Every example runs in the browser.
-
-[![Jayant Jaiswal and the Textwake return policy demo](docs/preview.png)](https://jayantkjais.github.io/)
+[Open the portfolio](https://jayantkjais.github.io/) · [Eight merged fixes](https://jayantkjais.github.io/#patches) · [How the examples work](docs/README.md)
 
 ## Try an example
-
-- [Textwake](https://jayantkjais.github.io/#static-copy-diff) compares two saved copies of a sample return policy. Open a line to find it in the downloadable report.
-- [Inbox Run](https://jayantkjais.github.io/#contact-form-checklist) follows a test message from a contact form to your inbox. The checklist never submits a message.
 
 Try [the same CSV row in two versions of Vim Table Mode](https://jayantkjais.github.io/#vim-table-mode), or [ask your browser which option is selected](https://jayantkjais.github.io/#cascadia). Each example links to the pull request in its original project.
 

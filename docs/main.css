@@ -307,12 +307,6 @@ h3 {
   background: color-mix(in srgb, var(--rule) 41%, var(--paper));
   text-decoration: none;
 }
-#choose-static-copy-diff {
-  --stripe: #eba822;
-}
-#choose-contact-form-checklist {
-  --stripe: #2e9a78;
-}
 .tools b {
   font: 650 clamp(1rem, 1.5vw, 1.18rem)/1.2 var(--display);
   letter-spacing: -0.03em;

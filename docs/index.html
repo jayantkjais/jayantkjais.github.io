@@ -8,43 +8,33 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
     />
-    <title>Jayant Jaiswal · Website tools and open-source contributions</title>
+    <title>Jayant Jaiswal · Open-source contributions</title>
     <meta
       name="description"
-      content="Compare the wording of two saved web pages, test a contact form and explore open-source fixes by Jayant Jaiswal."
+      content="Explore eight open-source fixes by Jayant Jaiswal, from parsing CSV in Vim to preserving local OpenAPI references."
     />
-    <meta property="og:title" content="Jayant Jaiswal · Open-source tools" />
+    <meta property="og:title" content="Jayant Jaiswal · Open-source contributions" />
     <meta
       property="og:description"
-      content="Compare two saved pages or follow a test message to your inbox."
+      content="Explore fixes to Vim plugins, command-line tools and API libraries."
     />
     <meta name="referrer" content="no-referrer" />
     <meta property="og:url" content="https://jayantkjais.github.io/" />
-    <meta property="og:image" content="https://jayantkjais.github.io/preview.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Jayant Jaiswal and Textwake’s return policy comparison."
-    />
-    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://jayantkjais.github.io/" />
     <link rel="icon" type="image/svg+xml" href="mark.svg" />
     <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="main.css" />
-    <link rel="stylesheet" href="tools.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
-    <a class="skip" href="#tools">Skip to the tools</a>
+    <a class="skip" href="#patches">Skip to the patches</a>
     <header>
       <a class="brand" href="./" aria-label="jayantkjais, home"
         ><img alt="" src="mark.svg" width="46" height="42" /><span>jayantkjais</span></a
       >
       <nav aria-label="Main">
-        <a href="#tools">Projects</a>
         <a href="#patches">Patches</a>
         <a href="https://github.com/jayantkjais" class="gh"
           >GitHub <span aria-hidden="true">↗</span></a
@@ -85,189 +75,7 @@
         /></a>
         <div class="bio">
           <h1 id="byline">Jayant Jaiswal<span>.</span></h1>
-          <p>I build Python and JavaScript tools that catch mistakes before a site goes live.</p>
-        </div>
-      </section>
-      <section id="tools" aria-labelledby="tool-title">
-        <div class="section-heading">
-          <h2 id="tool-title">Projects</h2>
-          <span class="tip" id="chooser-hint">Try an example.</span>
-        </div>
-        <nav aria-label="Choose a tool" class="tools">
-          <a id="choose-static-copy-diff" href="#static-copy-diff" aria-current="location"
-            ><img width="31" height="31" src="icons/static-copy-diff.svg" alt="" /><b
-              >Textwake</b
-            ></a
-          >
-          <a id="choose-contact-form-checklist" href="#contact-form-checklist"
-            ><img width="31" height="31" src="icons/contact-form-checklist.svg" alt="" /><b
-              >Inbox Run</b
-            ></a
-          >
-        </nav>
-        <div class="showcase">
-          <article id="static-copy-diff" aria-labelledby="diff-title">
-            <div class="task">
-              <p class="kind">Sample · Two saved pages</p>
-              <h3 id="diff-title">Can I still return it?</h3>
-              <p id="diff-intro">
-                The shop’s old page says 30 days. Its new page says 14. Pick a day to see how the
-                answer changes.
-              </p>
-              <div id="day-control" hidden>
-                <label for="days"
-                  >Days since delivery <output for="days" id="age">21</output></label
-                >
-                <div class="ruler">
-                  <input id="days" type="range" min="1" max="45" value="21" step="1" />
-                  <div class="range-labels" aria-hidden="true">
-                    <span>1</span><span>14</span><span>30</span><span>45</span>
-                  </div>
-                </div>
-                <div id="outcomes" aria-hidden="true">
-                  <div id="old-window">
-                    <span>Published</span><strong></strong><small>30-day limit</small>
-                  </div>
-                  <div id="new-window">
-                    <span>Draft</span><strong></strong><small>14-day limit</small>
-                  </div>
-                </div>
-                <output class="decision sr-only" id="decision"></output>
-              </div>
-            </div>
-            <div class="paper">
-              <fieldset>
-                <legend>Compare text</legend>
-                <label
-                  ><input type="radio" name="diff" value="returns" checked /><span
-                    >Return policy</span
-                  ></label
-                >
-                <label
-                  ><input type="radio" name="diff" value="focus" /><span>Main text</span></label
-                >
-                <label><input type="radio" name="diff" value="all" /><span>Whole page</span></label>
-              </fieldset>
-
-              <section id="policy" aria-label="Three changes to the return policy">
-                <div class="column-head" aria-hidden="true">
-                  <span>Change</span><span>Published</span><span>Draft</span>
-                </div>
-                <a href="examples/returns.html#change-1"
-                  ><span><small>Line 3</small>Return window</span><del>30 days</del
-                  ><i aria-hidden="true">→</i><ins>14 days</ins></a
-                >
-                <a href="examples/returns.html#change-2"
-                  ><span><small>Line 4</small>Free return shipping over</span><del>$75</del
-                  ><i aria-hidden="true">→</i><ins>$99</ins></a
-                >
-                <a href="examples/returns.html#change-3"
-                  ><span><small>Line 6</small>Refund time</span><del>5 business days</del
-                  ><i aria-hidden="true">→</i><ins>7 business days</ins></a
-                >
-                <div class="policy-links">
-                  <a href="examples/returns.html">Read the policy ↗</a
-                  ><a href="examples/returns.html" download="returns.html">Download HTML</a>
-                </div>
-              </section>
-              <pre class="diff"><code id="delta" role="status"> Welcome to the garden
--Explore our seasonal collection.
-+Explore our spring collection.</code></pre>
-            </div>
-            <div class="actions">
-              <details>
-                <summary>Run locally</summary>
-                <pre><code id="diff-command">python3 -m static_copy_diff --include main --exclude .cookie-banner examples/before.html examples/after.html</code></pre>
-              </details>
-              <a href="https://github.com/jayantkjais/static-copy-diff/tree/main/examples"
-                >Example files</a
-              >
-              <a href="https://github.com/jayantkjais/static-copy-diff" class="source"
-                >Source <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
-          <article id="contact-form-checklist" aria-labelledby="inbox-title">
-            <div class="task">
-              <p class="kind">Manual delivery test</p>
-              <h3 id="inbox-title">Did the email arrive?</h3>
-              <p>
-                Submit this phrase through your contact form. Find it in the recipient’s inbox and
-                check that a reply reaches you.
-              </p>
-              <div class="phrase" hidden>
-                <span>Test phrase</span>
-                <div>
-                  <code id="phrase"></code><button type="button" id="copy-phrase">Copy</button>
-                </div>
-                <button type="button" id="new-phrase">New phrase</button>
-                <span id="copy-result" role="status"></span>
-              </div>
-              <p id="delivery" role="status">This checklist never sends a message.</p>
-            </div>
-            <div class="paper">
-              <div class="filebar">
-                <span id="tally">0 of 7 checked</span
-                ><button type="button" id="clear-checks" hidden>Reset</button
-                ><button type="button" id="undo-checks" hidden>Undo reset</button>
-              </div>
-              <progress
-                max="7"
-                value="0"
-                id="audit-progress"
-                aria-label="Contact form checks"
-              ></progress>
-              <fieldset id="audit">
-                <legend class="sr-only">Checks on your site and in your inbox</legend>
-                <label
-                  ><input type="checkbox" value="find" /><span
-                    >Find the form from the homepage</span
-                  ></label
-                >
-                <label
-                  ><input type="checkbox" value="links" /><span
-                    >Check the phone and email links</span
-                  ></label
-                >
-                <label
-                  ><input type="checkbox" value="type" /><span
-                    >Type with the phone keyboard open</span
-                  ></label
-                >
-                <label
-                  ><input type="checkbox" value="error" /><span
-                    >Correct a missing field without losing the draft</span
-                  ></label
-                >
-                <label
-                  ><input type="checkbox" value="sent" /><span
-                    >Send one agreed test with the phrase</span
-                  ></label
-                >
-                <label
-                  ><input type="checkbox" value="arrived" /><span
-                    >Find the exact phrase in the right inbox</span
-                  ></label
-                >
-                <label
-                  ><input type="checkbox" value="reply" /><span
-                    >Confirm a reply reaches the sender</span
-                  ></label
-                >
-              </fieldset>
-            </div>
-            <div class="actions">
-              <button id="save-checks" type="button" hidden>Save checklist</button>
-              <a href="https://jayantkjais.github.io/contact-form-checklist/">Full guide ↗</a>
-              <a href="https://github.com/jayantkjais/contact-form-checklist" class="source"
-                >Source <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </article>
-          <noscript
-            >JavaScript is off. You can read the examples, follow each source link and use the
-            printable checklist.</noscript
-          >
+          <p>I contribute to editor plugins, command-line tools and API libraries.</p>
         </div>
       </section>
       <section id="patches" aria-labelledby="patch-title">
