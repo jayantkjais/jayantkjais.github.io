@@ -24,8 +24,6 @@ The controls run small JavaScript reproductions. They show the inputs and decisi
 - [Daybook Planner #24](https://github.com/Reeju2019/daybook-planner/pull/24) handles an untimed request for tonight. The dial shows the usable part of the local evening. If the usual slot has ended, the late window runs from the current time until midnight. The demo creates no reminders.
 - [Pathlift](https://github.com/jayantkjais/pathlift) checks static site builds. The ticket uses the seat lists from its [example files](https://github.com/jayantkjais/pathlift/releases/download/v0.5.2/pathlift-example.zip). A missing response is simulated locally. The [full replay](https://jayantkjais.github.io/pathlift/#booking) checks requests against both builds.
 
-The [contribution log](https://jayantkjais.github.io/#log) is a dated snapshot of merged public pull requests authored by jayantkjais in other accounts’ repositories. Each entry links to the original pull request. The site filters the local list without sending queries to GitHub.
-
 ## Where the patch examples come from
 
 The [examples](https://jayantkjais.github.io/#patches) explain specific fixes. They never run a visitor’s shell or editor. Each includes a link to the merged pull request.

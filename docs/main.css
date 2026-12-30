@@ -64,7 +64,7 @@ code, samp { font: .91em/1.55 var(--mono) }
 img { display: block; max-width: 100%; height: auto }
 .skip:not(:focus), .sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
 .skip:focus { display: block; padding: .75rem }
-.masthead, footer, .headline, .pass-notes, .fare, .trip-top, .pager {
+.masthead, footer, .headline, .pass-notes, .fare, .trip-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -73,7 +73,7 @@ img { display: block; max-width: 100%; height: auto }
 }
 .masthead, footer { font-weight: 550; font-size: .94rem }
 .masthead { min-height: 5rem; padding: .7rem 0; border-bottom: 1px solid var(--hair) }
-.masthead nav, .brand, .actions, .case-source, .try, .filter, .examples {
+.masthead nav, .brand, .actions, .case-source, .try, .examples {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -351,11 +351,11 @@ summary::-webkit-details-marker { display: none }
 
 .toggle { content: ''; width: 1.27rem; height: 1.27rem; flex: none; display: block; background: currentColor; clip-path: polygon(45% 8%,55% 8%,55% 45%,92% 45%,92% 55%,55% 55%,55% 92%,45% 92%,45% 55%,8% 55%,8% 45%,45% 45%) }
 details[open] > summary .toggle { transform: rotate(45deg) }
-#patches,#log { margin-top: clamp(3.6rem,7vw,6.8rem) }
+#patches { margin-top: clamp(3.6rem,7vw,6.8rem) }
 .headline a,.permalink { font-weight: 560; font-size: .94rem; color: var(--bold) }
 .headline + p { margin: .85rem 0 1.75rem; color: var(--sub); max-width: 56rem }
-.patch, #history li { border-block-start: 1px solid var(--hair) }
-.patch:last-child,#history li:last-child { border-bottom: 1px solid var(--hair) }
+.patch { border-block-start: 1px solid var(--hair) }
+.patch:last-child { border-bottom: 1px solid var(--hair) }
 .patch summary { display: grid; grid-template-columns: minmax(11rem, 27%) 1fr 1.35rem; gap: .4rem 1.6rem; align-items: center; padding: 1.38rem 0; color: var(--sub) }
 .patch summary strong { color: var(--ink); font-size: 1.37rem; letter-spacing: -.032em; font-weight: 600 }
 .patch[open] summary strong, .patch[open] .toggle { color: var(--bold) }
@@ -367,7 +367,7 @@ details[open] > summary .toggle { transform: rotate(45deg) }
 .behavior pre, .pair>div { padding: .95rem 1.15rem; background: var(--wash); border-radius: .5rem; overflow-wrap: anywhere; white-space: pre-wrap; min-width: 0 }
 .behavior pre { margin-bottom: 1.05rem }
 .examples { gap: .4rem; margin: 0 0 .8rem }
-.examples button, .pager button { border: 1px solid var(--hair); padding: .38rem .82rem; border-radius: .4rem; font-size: .92rem; min-width: 44px }
+.examples button { border: 1px solid var(--hair); padding: .38rem .82rem; border-radius: .4rem; font-size: .92rem; min-width: 44px }
 .examples button[aria-pressed=true] { color: var(--paper); background: var(--ink) }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .75rem 0 1rem }
 .pair > div > span { display: block; font-size: .85rem; color: var(--sub); padding-bottom: .6rem }
@@ -377,25 +377,13 @@ details[open] > summary .toggle { transform: rotate(45deg) }
 .pair samp { display: inline-block; padding: .1em .34em; border: 1px solid color-mix(in srgb,currentColor 34%,transparent); border-radius: .28rem; overflow-wrap: anywhere; max-width: 100% }
 .behavior p { max-width: 72ch; overflow-wrap: anywhere; font-size: .96rem }
 .measured { color: var(--right); font-weight: 650; margin-bottom: .8rem }
-.filter { padding: .4rem 1rem; border: 1px solid var(--hair); background: var(--wash); border-radius: .5rem; gap: .1rem 1rem }
-.filter label { font-weight: 620; font-size: .94rem }
-.filter input { flex: 1; min-width: 3rem; min-height: 44px; border-bottom: 1px solid var(--sub) }
-.filter input::placeholder { color: var(--sub) }
-.filter button { font-size: .94rem }
-.pager { margin-block: .75rem; font-size: .94rem; color: var(--sub) }
-.pager button { margin-left: .32rem; color: var(--ink); font-size: 1.17rem }
-#history { list-style: none; padding: 0; min-height: 23rem }
-#history:empty { min-height: 0 }
-#history a { display: grid; grid-template-columns: minmax(12rem,31%) 1fr auto; align-items: baseline; gap: .15rem 1.5rem; text-decoration: none; padding: 1.08rem 0; line-height: 1.42; overflow-wrap: anywhere; font-size: .95rem }
-#history a > span { color: var(--sub) }
-#history strong span, #history time { font: .85rem/1.2 var(--mono); color: var(--sub); white-space: nowrap }
 footer { border-top: 1px solid var(--hair); margin-top: 4rem; padding: 1.2rem 0 1.8rem }
 @media (hover:hover) {
-  .masthead a:hover, footer a:hover, #history a:hover strong, summary:hover strong, summary:hover, .headline a:hover { color: var(--bold) }
+  .masthead a:hover, footer a:hover, summary:hover strong, summary:hover, .headline a:hover { color: var(--bold) }
   .try #run:hover { transform: translateY(-2px) }
-  #night:hover, .pager button:enabled:hover, #reload:hover { background: var(--wash); color: var(--ink) }
+  #night:hover, #reload:hover { background: var(--wash); color: var(--ink) }
   .portrait:hover { transform: rotate(-1deg) translateY(-3px) }
-  .pass-notes a:hover, #history a:hover strong { text-decoration: underline }
+  .pass-notes a:hover { text-decoration: underline }
 }
 @media (prefers-reduced-motion:no-preference) {
   .portrait, .try button, .toggle { transition: transform .19s ease-out }
@@ -419,9 +407,6 @@ footer { border-top: 1px solid var(--hair); margin-top: 4rem; padding: 1.2rem 0 
   .case { display: block }
   .case-source { flex-direction: row; align-items: center; margin-bottom: .75rem }
   .behavior { margin-right: 0 }
-  #history a { grid-template-columns: 1fr auto }
-  #history a > span { grid-area: 2 / 1 / 3 / 3 }
-  #history time { grid-area: 1 / 2 }
 }
 @media (max-width: 660px) {
   :root { --edge: 1.25rem }
@@ -448,10 +433,6 @@ footer { border-top: 1px solid var(--hair); margin-top: 4rem; padding: 1.2rem 0 
   .patch summary strong { font-size: 1.25rem }
   .patch summary span:not(.toggle) { grid-area: 2 / 1; font-size: .94rem; overflow-wrap: anywhere }
   .toggle { grid-area: 1 / 2 / 3 }
-  .filter label { width: 100%; padding-top: .45rem }
-  .filter { gap: .25rem .75rem; padding-bottom: .7rem }
-  .filter input { font-size: 1rem }
-  .pager { margin: .85rem 0 }
   footer { font-size: .86rem; gap: .25rem }
 }
 @media (max-width: 450px) {

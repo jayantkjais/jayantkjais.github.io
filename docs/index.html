@@ -26,7 +26,7 @@
     <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="main.css" />
-    <script type="module" src="app.js"></script>
+    <script type="module" src="app.js?v=2"></script>
   </head>
   <body>
     <a class="skip" href="#examples">Skip to examples</a>
@@ -37,7 +37,6 @@
       <nav aria-label="Main">
         <a href="#examples">Demos</a>
         <a href="#patches">Fixes</a>
-        <a href="#log">Log</a>
         <a href="https://github.com/jayantkjais" class="gh"
           >GitHub <span aria-hidden="true">↗</span></a
         >
@@ -211,7 +210,6 @@
       <section id="patches" aria-labelledby="patch-title">
         <div class="headline">
           <h2 id="patch-title">Inside the fixes</h2>
-          <a href="#log">Search all changes ↓</a>
         </div>
         <p>Open an example to see what changed in a shell command, an editor or an API. Each one links to the original pull request.</p>
         <details class="patch" id="vim-table-mode">
@@ -489,28 +487,6 @@
             </div>
           </div>
         </details>
-      </section>
-      <section id="log" aria-labelledby="log-title">
-        <div class="headline">
-          <h2 id="log-title">Contribution log</h2>
-          <a href="https://github.com/pulls?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Ajayantkjais+-user%3Ajayantkjais">Latest on GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-        <p id="record-count">Explore the pull requests that other projects have merged.</p>
-        <div id="directory" hidden>
-          <div class="filter">
-            <label for="query">Find a change</label>
-            <input type="search" placeholder="Search projects and fixes" id="query" autocomplete="off" maxlength="140">
-            <button id="clear" type="button">Clear</button>
-          </div>
-          <div class="pager">
-            <p id="total" role="status" aria-atomic="true"></p>
-            <div>
-              <button id="prev" type="button" aria-label="Previous page">←</button>
-              <button id="next" type="button" aria-label="Next page">→</button>
-            </div>
-          </div>
-          <ul id="history" aria-label="Pull requests"></ul>
-        </div>
       </section>
     </main>
     <footer>

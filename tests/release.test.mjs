@@ -2,8 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { timestamp, tonight } from '../docs/demos.js';
 import { seatRequest } from '../docs/ticket.js';
-import { findChanges } from '../docs/log.js';
-import { contributions, checked } from '../docs/merges.js';
 
 test('a restored asset keeps the original seat choices in the open tab', () => {
   const broken = seatRequest('old');
@@ -21,32 +19,6 @@ test('a fresh page requests a different file and receives the new seat list', ()
   assert.equal(fresh.status, 200);
   assert.equal(fresh.seats, 'Upper deck, seats 4–9');
   assert.throws(() => seatRequest('unknown'), /Unknown booking state/);
-});
-
-test('search combines project names, pull request numbers and title words', () => {
-  assert.deepEqual(findChanges('   '), contributions);
-  const shell = findChanges(' #14398  OhMyZSH ');
-  assert.equal(shell.length, 1);
-  assert.equal(shell[0][0], 'ohmyzsh/ohmyzsh');
-  assert.deepEqual(findChanges(shell[0][2] + ' 14398'), shell);
-  assert.deepEqual(findChanges('ohmyzsh cascadia notfound'), []);
-});
-
-test('the index contains unique external pull requests in reverse date order', () => {
-  const seen = new Set();
-  let last = checked;
-  for (const [repo, number, title, merged] of contributions) {
-    assert.match(repo, /^[\w.-]+\/[\w.-]+$/);
-    assert.doesNotMatch(repo, /^jayantkjais\//i);
-    assert.ok(Number.isInteger(number) && number > 0);
-    assert.ok(title.trim());
-    assert.equal(new Date(merged).toISOString().slice(0, 10), merged);
-    assert.ok(merged <= last);
-    last = merged;
-    const key = repo.toLowerCase() + '#' + number;
-    assert.ok(!seen.has(key), key);
-    seen.add(key);
-  }
 });
 
 test('the same two frames display different times at a minute boundary', () => {

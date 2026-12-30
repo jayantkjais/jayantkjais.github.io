@@ -1,6 +1,6 @@
 # Jayant Jaiswal
 
-[Try the demos](https://jayantkjais.github.io/) · [Explore eight fixes](https://jayantkjais.github.io/#patches) · [Search merged pull requests](https://jayantkjais.github.io/#log)
+[Try the demos](https://jayantkjais.github.io/) · [Explore eight fixes](https://jayantkjais.github.io/#patches)
 
 Three small experiments from my open-source work run in your browser.
 
@@ -16,7 +16,7 @@ Three small experiments from my open-source work run in your browser.
 python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
 ```
 
-Open [the local site](http://127.0.0.1:8080/). The browser loads native JavaScript modules and local fonts. Search runs on a snapshot of public contributions bundled with the site.
+Open [the local site](http://127.0.0.1:8080/). The browser loads native JavaScript modules and local fonts.
 
 With Node.js 22 or newer, run the test suite from the repository root.
 
