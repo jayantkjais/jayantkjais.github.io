@@ -8,15 +8,15 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
     />
-    <title>Jayant Jaiswal · Open-source contributions</title>
+    <title>Jayant Jaiswal · Open-source projects and fixes</title>
     <meta
       name="description"
-      content="Explore eight open-source fixes by Jayant Jaiswal, from parsing CSV in Vim to preserving local OpenAPI references."
+      content="Step through a video, send a late reminder or try a ferry booking. Explore Jayant Jaiswal’s work on open-source software."
     />
-    <meta property="og:title" content="Jayant Jaiswal · Open-source contributions" />
+    <meta property="og:title" content="Jayant Jaiswal · Open-source projects and fixes" />
     <meta
       property="og:description"
-      content="Explore fixes to Vim plugins, command-line tools and API libraries."
+      content="See how two frames of video revealed a rounding bug. Then try the fix yourself."
     />
     <meta name="referrer" content="no-referrer" />
     <meta property="og:url" content="https://jayantkjais.github.io/" />
@@ -29,13 +29,15 @@
     <script type="module" src="app.js"></script>
   </head>
   <body>
-    <a class="skip" href="#patches">Skip to the patches</a>
-    <header>
+    <a class="skip" href="#examples">Skip to examples</a>
+    <header class="masthead">
       <a class="brand" href="./" aria-label="jayantkjais, home"
         ><img alt="" src="mark.svg" width="46" height="42" /><span>jayantkjais</span></a
       >
       <nav aria-label="Main">
-        <a href="#patches">Patches</a>
+        <a href="#examples">Demos</a>
+        <a href="#patches">Fixes</a>
+        <a href="#log">Log</a>
         <a href="https://github.com/jayantkjais" class="gh"
           >GitHub <span aria-hidden="true">↗</span></a
         >
@@ -75,18 +77,143 @@
         /></a>
         <div class="bio">
           <h1 id="byline">Jayant Jaiswal<span>.</span></h1>
-          <p>I contribute to editor plugins, command-line tools and API libraries.</p>
+          <p>I fix bugs in open-source software, from video tools to text editors. I made a few small demos so you can try the fixes yourself.</p>
+        </div>
+      </section>
+      <nav class="views" id="examples" aria-label="Try an example">
+        <a id="film-tab" href="#video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 4v16M18 4v16M2 9h4M2 15h4M18 9h4M18 15h4m-12-3h12"/></svg>
+          <span>Video<span class="long-name"> timestamp</span></span>
+        </a>
+        <a id="planner-tab" href="#tonight">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>
+          <span>Planner<span class="long-name"> reminder</span></span>
+        </a>
+        <a id="booking-tab" href="#pathlift">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6V6a1 1 0 0 1 1-1ZM15 5v3m0 3v2m0 3v3"/></svg>
+          <span class="long-name">Ferry booking</span><span class="short-name">Booking</span>
+        </a>
+      </nav>
+      <section class="feature" id="video" aria-labelledby="film-title">
+        <div class="story">
+          <span class="project-name">Video Sense</span>
+          <h2 id="film-title">Why did the timer show 0:60?</h2>
+          <p>The preview showed 59.96 seconds as 0:60.0. It rounded the seconds up to 60 and left the minutes at zero.</p>
+        </div>
+        <div class="pass-shell">
+          <div class="film" data-error="true">
+            <div class="readout"><span id="frame-no">Frame 1797</span><span id="raw">59.960 s</span></div>
+            <div class="strip" aria-hidden="true">
+              <div class="frames"><i></i><i></i><i></i></div>
+            </div>
+            <div class="stamps">
+              <div><span>Before</span><strong id="old-stamp">0:60.0</strong></div>
+              <div><span>After</span><strong id="fixed-stamp">1:00.0</strong></div>
+            </div>
+            <div class="transport" data-controls hidden>
+              <button id="back-frame" aria-label="Previous frame" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5 9 12l9 7z"/></svg>
+              </button>
+              <label class="sr" for="frame">Video frame</label>
+              <input type="range" id="frame" min="1770" max="1824" value="1797">
+              <button id="forward-frame" aria-label="Next frame" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="pass-notes" data-controls hidden>
+            <span>Drag to change the frame.</span>
+            <button id="frame-reset" type="button">Step back</button>
+          </div>
+        </div>
+        <div class="story follow-up">
+          <p>I changed the preview to round the whole timestamp first. Step back a frame to see how easy this was to miss.</p>
+          <div class="actions">
+            <a href="https://github.com/clean09/video-sense/pull/78">Read the fix <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="feature" id="tonight" aria-labelledby="plan-title">
+        <div class="story">
+          <span class="project-name">Daybook Planner</span>
+          <h2 id="plan-title">When exactly is “tonight”?</h2>
+          <p>You type “pick up parcel tonight” at 10:30 pm. The planner’s evening slot ended at 9. Where should it put the task?</p>
+        </div>
+        <div class="pass-shell">
+          <div class="planner">
+            <div class="plan-head">
+              <span class="dial" aria-hidden="true"><i></i></span>
+              <div><label for="sent">Time sent</label><strong id="send-time">22:30</strong></div>
+            </div>
+            <div class="note">
+              <span>Pick up parcel <mark>tonight</mark></span>
+              <strong id="slot">22:30 – midnight</strong>
+            </div>
+            <div class="send-scale" data-controls hidden>
+              <input type="range" id="sent" min="720" max="1439" value="1350">
+              <div><span>Noon</span><span>Midnight</span></div>
+            </div>
+          </div>
+          <div class="pass-notes" data-controls hidden>
+            <span>Change the time you send it.</span>
+            <button id="late" type="button">Try 15:00</button>
+          </div>
+        </div>
+        <div class="story follow-up">
+          <p>I made “tonight” use the same hours as “this evening.” From 9 pm on, the planner uses what’s left of the day. An exact time still takes priority.</p>
+          <div class="actions">
+            <a href="https://github.com/Reeju2019/daybook-planner/pull/24">Read the fix <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section id="pathlift" aria-labelledby="project" class="feature">
+        <div class="story">
+          <span class="project-name">Pathlift</span>
+          <h2 id="project">Where did the seat map go?</h2>
+          <p>The ferry site updates while you’re booking a ticket. Check the seats in the tab you already had open.</p>
+        </div>
+        <div class="pass-shell">
+          <article aria-labelledby="trip" id="ticket" class="ticket">
+            <header class="trip-top">
+              <strong>Alder Ferry</strong>
+              <span>Booking demo</span>
+            </header>
+            <div class="trip-body">
+              <h3 id="trip">Old Harbour <span aria-hidden="true">→</span><span class="sr">to</span> Alder Island</h3>
+              <div class="fare"><span>One adult · One way</span><strong>£8.00</strong></div>
+            </div>
+            <div class="stub">
+              <div class="availability" role="status" aria-live="polite" aria-atomic="true">
+                <strong id="result">Upper deck</strong>
+                <span id="explain">The site just updated. This tab is still open.</span>
+              </div>
+              <div id="places" role="group" aria-label="Upper deck seats" hidden></div>
+              <div class="try" id="trial" hidden>
+                <button id="run" type="button">Check available seats</button>
+                <button id="reload" type="button" hidden>Reload tab</button>
+              </div>
+              <noscript><a href="https://jayantkjais.github.io/pathlift/#booking">See the sample visit ↗</a></noscript>
+            </div>
+          </article>
+          <div class="pass-notes">
+            <a href="https://jayantkjais.github.io/pathlift/#booking">Replay in Pathlift <span aria-hidden="true">↗</span></a>
+            <button id="reset" type="button" hidden>Start over</button>
+          </div>
+        </div>
+        <div class="story follow-up">
+          <p>The new site removed a file the old page still needs. I built a tool to spot these gaps before a release. It compares two builds in your browser.</p>
+          <div class="actions">
+            <a href="https://jayantkjais.github.io/pathlift/">Check your build <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/jayantkjais/pathlift">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </section>
       <section id="patches" aria-labelledby="patch-title">
         <div class="headline">
-          <h2 id="patch-title">Selected patches</h2>
-          <a
-            href="https://github.com/pulls?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Ajayantkjais+-user%3Ajayantkjais"
-            >All merged PRs <span aria-hidden="true">↗</span></a
-          >
+          <h2 id="patch-title">Inside the fixes</h2>
+          <a href="#log">Search all changes ↓</a>
         </div>
-        <p>Open a change to compare the results and read the merged code.</p>
+        <p>Open an example to see what changed in a shell command, an editor or an API. Each one links to the original pull request.</p>
         <details class="patch" id="vim-table-mode">
           <summary>
             <strong>Vim Table Mode</strong><span>How many cells are in this CSV row?</span
@@ -106,7 +233,7 @@
                 ><button type="button" aria-pressed="false">Literal text</button>
               </div>
               <pre><code>"York, PA, USA",24</code></pre>
-              <h4>Vim 9.1 · Tableize</h4>
+              <h3>Vim 9.1 · Tableize</h3>
               <div class="pair" aria-live="polite" aria-atomic="true">
                 <div>
                   <span>Before</span>
@@ -138,7 +265,7 @@
             </div>
             <div class="behavior">
               <pre><code>auownloc "one file" two</code></pre>
-              <h4>Arguments with SH_WORD_SPLIT on</h4>
+              <h3>Arguments with SH_WORD_SPLIT on</h3>
               <div class="pair" aria-live="polite" aria-atomic="true">
                 <div>
                   <span>Before</span>
@@ -172,7 +299,7 @@
             </div>
             <div class="behavior">
               <pre><code>"/legacy/items": {"$ref":"#/paths/~1current~1items"}</code></pre>
-              <h4>Swagger 2 to OpenAPI 3</h4>
+              <h3>Swagger 2 to OpenAPI 3</h3>
               <div class="pair" aria-live="polite" aria-atomic="true">
                 <div>
                   <span>Before</span>
@@ -205,7 +332,7 @@
             </div>
             <div class="behavior">
               <pre><code>&lt;select size=" 2 "&gt;&lt;option&gt;Tea&lt;/option&gt;&lt;/select&gt;</code></pre>
-              <h4>Matches for option:checked</h4>
+              <h3>Matches for option:checked</h3>
               <div class="pair" aria-live="polite" aria-atomic="true">
                 <div>
                   <span>Before</span>
@@ -238,7 +365,7 @@
             </div>
             <div class="behavior">
               <pre><code>popup:unmount()</code></pre>
-              <h4>Neovim with no listed buffers</h4>
+              <h3>Neovim with no listed buffers</h3>
               <div class="pair" aria-live="polite" aria-atomic="true">
                 <div>
                   <span>Before</span>
@@ -275,7 +402,7 @@
             </div>
             <div class="behavior">
               <pre><code>tmuxinator start --project-config ./configs/d</code></pre>
-              <h4>Example completion with one matching file</h4>
+              <h3>Example completion with one matching file</h3>
               <div class="pair" aria-live="polite" aria-atomic="true">
                 <div>
                   <span>Before</span>
@@ -308,7 +435,7 @@
             </div>
             <div class="behavior">
               <pre><code>\cite[23 note 3]{command} x \cite{citekey}</code></pre>
-              <h4>Next command from the left</h4>
+              <h3>Next command from the left</h3>
               <div class="pair" aria-live="polite" aria-atomic="true">
                 <div>
                   <span>Before</span>
@@ -340,7 +467,7 @@
             </div>
             <div class="behavior">
               <pre><code>:call setbufline(other_buffer, 1, "Updated")</code></pre>
-              <h4>Tabline after editing a background split</h4>
+              <h3>Tabline after editing a background split</h3>
               <div class="pair" aria-live="polite" aria-atomic="true">
                 <div>
                   <span>Before</span>
@@ -363,12 +490,32 @@
           </div>
         </details>
       </section>
+      <section id="log" aria-labelledby="log-title">
+        <div class="headline">
+          <h2 id="log-title">Contribution log</h2>
+          <a href="https://github.com/pulls?q=is%3Apr+is%3Apublic+is%3Amerged+author%3Ajayantkjais+-user%3Ajayantkjais">Latest on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <p id="record-count">Explore the pull requests that other projects have merged.</p>
+        <div id="directory" hidden>
+          <div class="filter">
+            <label for="query">Find a change</label>
+            <input type="search" placeholder="Search projects and fixes" id="query" autocomplete="off" maxlength="140">
+            <button id="clear" type="button">Clear</button>
+          </div>
+          <div class="pager">
+            <p id="total" role="status" aria-atomic="true"></p>
+            <div>
+              <button id="prev" type="button" aria-label="Previous page">←</button>
+              <button id="next" type="button" aria-label="Next page">→</button>
+            </div>
+          </div>
+          <ul id="history" aria-label="Pull requests"></ul>
+        </div>
+      </section>
     </main>
     <footer>
-      <a href="https://github.com/jayantkjais">@jayantkjais ↗</a
-      ><a href="https://github.com/jayantkjais/jayantkjais.github.io/tree/main/docs"
-        >Site source ↗</a
-      >
+      <a href="#byline">Jayant Jaiswal ↑</a>
+      <a href="https://github.com/jayantkjais">@jayantkjais on GitHub ↗</a>
     </footer>
   </body>
 </html>

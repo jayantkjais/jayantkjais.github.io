@@ -1,10 +1,14 @@
 # Jayant Jaiswal
 
-[Open the portfolio](https://jayantkjais.github.io/) · [Eight merged fixes](https://jayantkjais.github.io/#patches) · [How the examples work](docs/README.md)
+[Try the demos](https://jayantkjais.github.io/) · [Explore eight fixes](https://jayantkjais.github.io/#patches) · [Search merged pull requests](https://jayantkjais.github.io/#log)
 
-## Try an example
+Three small experiments from my open-source work run in your browser.
 
-Try [the same CSV row in two versions of Vim Table Mode](https://jayantkjais.github.io/#vim-table-mode), or [ask your browser which option is selected](https://jayantkjais.github.io/#cascadia). Each example links to the pull request in its original project.
+- [Step through a video](https://jayantkjais.github.io/#video) at 29.97 fps and find the two frames that displayed the wrong minute in Video Sense.
+- [Move the clock](https://jayantkjais.github.io/#tonight) past 9 pm to see how Daybook schedules a request for tonight.
+- [Check the ferry seats](https://jayantkjais.github.io/#pathlift) in a tab left open during a release. Compare reloading with keeping the old file available.
+
+[How to reproduce the examples](docs/README.md)
 
 ## Run locally
 
@@ -12,7 +16,7 @@ Try [the same CSV row in two versions of Vim Table Mode](https://jayantkjais.git
 python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
 ```
 
-Open [the local site](http://127.0.0.1:8080/). The browser loads native JavaScript modules and local fonts. The demo data stays in the current tab unless you download a file.
+Open [the local site](http://127.0.0.1:8080/). The browser loads native JavaScript modules and local fonts. Search runs on a snapshot of public contributions bundled with the site.
 
 With Node.js 22 or newer, run the test suite from the repository root.
 
@@ -20,4 +24,4 @@ With Node.js 22 or newer, run the test suite from the repository root.
 node --test tests/*.test.mjs
 ```
 
-GitHub Pages serves the [docs directory](docs/) on the main branch. The code uses the [MIT license](LICENSE). The portrait is my GitHub photo and is excluded from the code license. The [font credits and licenses](docs/README.md#what-runs-in-your-browser) are included with the files.
+GitHub Pages serves the [docs directory](docs/) on the main branch. The code uses the [MIT license](LICENSE). The portrait is my GitHub photo and is excluded from the code license. The [font licenses](docs/README.md#what-runs-in-your-browser) are included with the files.
