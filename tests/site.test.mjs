@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 
 const origin = new URL('../docs/', import.meta.url);
-const html = await readFile(new URL('index.html', origin), 'utf8');
+const html = await readFile(new URL('examples.html', origin), 'utf8');
 const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), ([, id]) => id);
 
-test('page anchors are unique and resolve', () => {
+test('archived example anchors are unique and resolve', () => {
   assert.equal(ids.length, new Set(ids).size);
   for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g)) {
     assert(ids.includes(anchor), anchor);
@@ -14,8 +14,8 @@ test('page anchors are unique and resolve', () => {
   assert.ok(ids.includes('patches'));
 });
 
-test('the portfolio can be served without an asset CDN or an account path', async () => {
-  assert(html.includes('rel="canonical" href="https://jayantkjais.github.io/"'));
+test('the example archive can be served without an asset CDN or an account path', async () => {
+  assert(html.includes('rel="canonical" href="https://jayantkjais.github.io/examples.html"'));
   assert(!html.includes('github.io/jayantkjais/'));
   for (const [, file] of html.matchAll(/(?:src|href)="([^"#]+)(?:#[^"]*)?"/g)) {
     if (file.startsWith('https://')) continue;

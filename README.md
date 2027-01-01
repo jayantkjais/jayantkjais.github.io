@@ -1,27 +1,36 @@
 # Jayant Jaiswal
 
-[Try the demos](https://jayantkjais.github.io/) · [Explore eight fixes](https://jayantkjais.github.io/#patches)
+[Try five tools in your browser](https://jayantkjais.github.io/)
 
-Three small experiments from my open-source work run in your browser.
+I built these tools to work with files on your device. My portfolio lets you try each one using sample files. You can switch tools without losing your place.
 
-- [Step through a video](https://jayantkjais.github.io/#video) at 29.97 fps and find the two frames that displayed the wrong minute in Video Sense.
-- [Move the clock](https://jayantkjais.github.io/#tonight) past 9 pm to see how Daybook schedules a request for tonight.
-- [Check the ferry seats](https://jayantkjais.github.io/#pathlift) in a tab left open during a release. Compare reloading with keeping the old file available.
+<a href="https://jayantkjais.github.io/"><picture>
+  <source media="(max-width: 640px)" srcset="preview/phone.jpg">
+  <img width="100%" src="preview/desktop.jpg" alt="Choose one of five open-source tools and drag across a signed PNG and its JPEG copy">
+</picture></a>
 
-[How to reproduce the examples](docs/README.md)
+## Pick an example
+
+- **[FrameAssay](https://jayantkjais.github.io/#frameassay)** · Compare the signed history and pixels of two copies of an eagle photo. [Repository](https://github.com/jayantkjais/frameassay)
+- **[Keepsake Check](https://jayantkjais.github.io/#keepsake-check)** · Find a missing clip, a renamed photo and a changed caption in a backup. [Repository](https://github.com/jayantkjais/keepsake-check)
+- **[Tabspool](https://jayantkjais.github.io/#tabspool)** · Recover ten missing browser links. Choose which folders to save as bookmarks. [Repository](https://github.com/jayantkjais/tabspool)
+- **[Pathlift](https://jayantkjais.github.io/#pathlift)** · Load the seat map in a tab left open during a ferry site update. [Repository](https://github.com/jayantkjais/pathlift)
+- **[MoveLint](https://jayantkjais.github.io/#movelint)** · Try two destinations for the same file and see which review rules still apply. [Repository](https://github.com/jayantkjais/movelint)
 
 ## Run locally
 
+Serve the site from the repository root. A local HTTP server enables native modules and the Web Crypto checks.
+
 ```sh
-python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
+python3 -m http.server 8080 --directory docs --bind 127.0.0.1
 ```
 
-Open [the local site](http://127.0.0.1:8080/). The browser loads native JavaScript modules and local fonts.
+Open [localhost on port 8080](http://127.0.0.1:8080/). With the tool selector focused, use the arrow keys, Home or End. Tab moves into the selected example. Each tool has a direct link you can bookmark.
 
-With Node.js 22 or newer, run the test suite from the repository root.
+Run the tests with Node.js 22 or newer.
 
 ```sh
 node --test tests/*.test.mjs
 ```
 
-GitHub Pages serves the [docs directory](docs/) on the main branch. The code uses the [MIT license](LICENSE). The portrait is my GitHub photo and is excluded from the code license. The [font licenses](docs/README.md#what-runs-in-your-browser) are included with the files.
+[How the examples work](docs/README.md) · [Code license](LICENSE) · [Sample files](docs/tools/README.md)

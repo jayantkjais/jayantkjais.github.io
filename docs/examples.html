@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <title>Jayant Jaiswal · Interactive bug examples</title>
+    <meta
+      name="description"
+      content="Step through a video, send a late reminder or try a ferry booking. Explore Jayant Jaiswal’s work on open-source software."
+    />
+    <meta property="og:title" content="Jayant Jaiswal · Interactive bug examples" />
+    <meta
+      property="og:description"
+      content="See how two frames of video revealed a rounding bug. Then try the fix yourself."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta property="og:url" content="https://jayantkjais.github.io/examples.html" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://jayantkjais.github.io/examples.html" />
+    <link rel="icon" type="image/svg+xml" href="mark.svg" />
+    <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="main.css" />
+    <script type="module" src="app.js?v=2"></script>
+  </head>
+  <body>
+    <a class="skip" href="#examples">Skip to examples</a>
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="jayantkjais, home"
+        ><img alt="" src="mark.svg" width="46" height="42" /><span>jayantkjais</span></a
+      >
+      <nav aria-label="Main">
+        <a href="./">All tools</a>
+
+        <a href="#patches">Fixes</a>
+        <a href="https://github.com/jayantkjais" class="gh"
+          >GitHub <span aria-hidden="true">↗</span></a
+        >
+        <button hidden id="night" type="button" aria-label="Night mode" aria-pressed="false">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path class="moon" d="M20.8 14a9 9 0 0 1-11-11 9.1 9.1 0 1 0 11 11Z" />
+            <g class="sun">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+              />
+            </g>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="byline">
+        <a href="https://github.com/jayantkjais" class="portrait" aria-label="Jayant on GitHub"
+          ><img
+            src="jayant.jpeg"
+            alt="Jayant pointing at his name"
+            width="146"
+            height="146"
+            fetchpriority="high"
+        /></a>
+        <div class="bio">
+          <h1 id="byline">Jayant Jaiswal<span>.</span></h1>
+          <p>I fix bugs in open-source software, from video tools to text editors. I made a few small demos so you can try the fixes yourself.</p>
+        </div>
+      </section>
+      <nav class="views" id="examples" aria-label="Try an example">
+        <a id="film-tab" href="#video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 4v16M18 4v16M2 9h4M2 15h4M18 9h4M18 15h4m-12-3h12"/></svg>
+          <span>Video<span class="long-name"> timestamp</span></span>
+        </a>
+        <a id="planner-tab" href="#tonight">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>
+          <span>Planner<span class="long-name"> reminder</span></span>
+        </a>
+        <a id="booking-tab" href="#pathlift">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6V6a1 1 0 0 1 1-1ZM15 5v3m0 3v2m0 3v3"/></svg>
+          <span class="long-name">Ferry booking</span><span class="short-name">Booking</span>
+        </a>
+      </nav>
+      <section class="feature" id="video" aria-labelledby="film-title">
+        <div class="story">
+          <span class="project-name">Video Sense</span>
+          <h2 id="film-title">Why did the timer show 0:60?</h2>
+          <p>The preview showed 59.96 seconds as 0:60.0. It rounded the seconds up to 60 and left the minutes at zero.</p>
+        </div>
+        <div class="pass-shell">
+          <div class="film" data-error="true">
+            <div class="readout"><span id="frame-no">Frame 1797</span><span id="raw">59.960 s</span></div>
+            <div class="strip" aria-hidden="true">
+              <div class="frames"><i></i><i></i><i></i></div>
+            </div>
+            <div class="stamps">
+              <div><span>Before</span><strong id="old-stamp">0:60.0</strong></div>
+              <div><span>After</span><strong id="fixed-stamp">1:00.0</strong></div>
+            </div>
+            <div class="transport" data-controls hidden>
+              <button id="back-frame" aria-label="Previous frame" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5 9 12l9 7z"/></svg>
+              </button>
+              <label class="sr" for="frame">Video frame</label>
+              <input type="range" id="frame" min="1770" max="1824" value="1797">
+              <button id="forward-frame" aria-label="Next frame" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="pass-notes" data-controls hidden>
+            <span>Drag to change the frame.</span>
+            <button id="frame-reset" type="button">Step back</button>
+          </div>
+        </div>
+        <div class="story follow-up">
+          <p>I changed the preview to round the whole timestamp first. Step back a frame to see how easy this was to miss.</p>
+          <div class="actions">
+            <a href="https://github.com/clean09/video-sense/pull/78">Read the fix <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="feature" id="tonight" aria-labelledby="plan-title">
+        <div class="story">
+          <span class="project-name">Daybook Planner</span>
+          <h2 id="plan-title">When exactly is “tonight”?</h2>
+          <p>You type “pick up parcel tonight” at 10:30 pm. The planner’s evening slot ended at 9. Where should it put the task?</p>
+        </div>
+        <div class="pass-shell">
+          <div class="planner">
+            <div class="plan-head">
+              <span class="dial" aria-hidden="true"><i></i></span>
+              <div><label for="sent">Time sent</label><strong id="send-time">22:30</strong></div>
+            </div>
+            <div class="note">
+              <span>Pick up parcel <mark>tonight</mark></span>
+              <strong id="slot">22:30 – midnight</strong>
+            </div>
+            <div class="send-scale" data-controls hidden>
+              <input type="range" id="sent" min="720" max="1439" value="1350">
+              <div><span>Noon</span><span>Midnight</span></div>
+            </div>
+          </div>
+          <div class="pass-notes" data-controls hidden>
+            <span>Change the time you send it.</span>
+            <button id="late" type="button">Try 15:00</button>
+          </div>
+        </div>
+        <div class="story follow-up">
+          <p>I made “tonight” use the same hours as “this evening.” From 9 pm on, the planner uses what’s left of the day. An exact time still takes priority.</p>
+          <div class="actions">
+            <a href="https://github.com/Reeju2019/daybook-planner/pull/24">Read the fix <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section id="pathlift" aria-labelledby="project" class="feature">
+        <div class="story">
+          <span class="project-name">Pathlift</span>
+          <h2 id="project">Where did the seat map go?</h2>
+          <p>The ferry site updates while you’re booking a ticket. Check the seats in the tab you already had open.</p>
+        </div>
+        <div class="pass-shell">
+          <article aria-labelledby="trip" id="ticket" class="ticket">
+            <header class="trip-top">
+              <strong>Alder Ferry</strong>
+              <span>Booking demo</span>
+            </header>
+            <div class="trip-body">
+              <h3 id="trip">Old Harbour <span aria-hidden="true">→</span><span class="sr">to</span> Alder Island</h3>
+              <div class="fare"><span>One adult · One way</span><strong>£8.00</strong></div>
+            </div>
+            <div class="stub">
+              <div class="availability" role="status" aria-live="polite" aria-atomic="true">
+                <strong id="result">Upper deck</strong>
+                <span id="explain">The site just updated. This tab is still open.</span>
+              </div>
+              <div id="places" role="group" aria-label="Upper deck seats" hidden></div>
+              <div class="try" id="trial" hidden>
+                <button id="run" type="button">Check available seats</button>
+                <button id="reload" type="button" hidden>Reload tab</button>
+              </div>
+              <noscript><a href="https://jayantkjais.github.io/pathlift/#booking">See the sample visit ↗</a></noscript>
+            </div>
+          </article>
+          <div class="pass-notes">
+            <a href="https://jayantkjais.github.io/pathlift/#booking">Replay in Pathlift <span aria-hidden="true">↗</span></a>
+            <button id="reset" type="button" hidden>Start over</button>
+          </div>
+        </div>
+        <div class="story follow-up">
+          <p>The new site removed a file the old page still needs. I built a tool to spot these gaps before a release. It compares two builds in your browser.</p>
+          <div class="actions">
+            <a href="https://jayantkjais.github.io/pathlift/">Check your build <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/jayantkjais/pathlift">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section id="patches" aria-labelledby="patch-title">
+        <div class="headline">
+          <h2 id="patch-title">Inside the fixes</h2>
+        </div>
+        <p>Open an example to see what changed in a shell command, an editor or an API. Each one links to the original pull request.</p>
+        <details class="patch" id="vim-table-mode">
+          <summary>
+            <strong>Vim Table Mode</strong><span>How many cells are in this CSV row?</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div class="case-source">
+              <span>Vim script</span
+              ><a href="https://github.com/dhruvasagar/vim-table-mode/pull/254"
+                >Merged PR #254 <span aria-hidden="true">↗</span></a
+              ><a href="#vim-table-mode" class="permalink">Link to example</a>
+            </div>
+            <div class="behavior">
+              <div class="examples" role="group" aria-label="Example CSV row" hidden>
+                <button type="button" aria-pressed="true">City</button
+                ><button type="button" aria-pressed="false">Numbers</button
+                ><button type="button" aria-pressed="false">Literal text</button>
+              </div>
+              <pre><code>"York, PA, USA",24</code></pre>
+              <h3>Vim 9.1 · Tableize</h3>
+              <div class="pair" aria-live="polite" aria-atomic="true">
+                <div>
+                  <span>Before</span>
+                  <div class="old"><samp>"York</samp><samp>PA, USA"</samp><samp>24</samp></div>
+                </div>
+                <div>
+                  <span>After</span>
+                  <div class="new"><samp>"York, PA, USA"</samp><samp>24</samp></div>
+                </div>
+              </div>
+              <p>
+                The city name contains two commas. The old command protected just one of them. The
+                fix reads the full quoted field and splits at the comma before 24.
+              </p>
+            </div>
+          </div>
+        </details>
+        <details class="patch" id="oh-my-zsh">
+          <summary>
+            <strong>Oh My Zsh</strong><span>Can a helper pass a name with a space intact?</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div class="case-source">
+              <span>Zsh</span
+              ><a href="https://github.com/ohmyzsh/ohmyzsh/pull/14398"
+                >Merged PR #14398 <span aria-hidden="true">↗</span></a
+              ><a href="#oh-my-zsh" class="permalink">Link to example</a>
+            </div>
+            <div class="behavior">
+              <pre><code>auownloc "one file" two</code></pre>
+              <h3>Arguments with SH_WORD_SPLIT on</h3>
+              <div class="pair" aria-live="polite" aria-atomic="true">
+                <div>
+                  <span>Before</span>
+                  <div class="old"><samp>one</samp><samp>file</samp><samp>two</samp></div>
+                </div>
+                <div>
+                  <span>After</span>
+                  <div class="new"><samp>one file</samp><samp>two</samp></div>
+                </div>
+              </div>
+              <p>
+                The Arch Linux plugin passed each argument to another program. With word splitting
+                on, the shell treated part of a filename as a separate argument. Quoting
+                <code>"$@"</code> preserves the boundary. The default Zsh configuration already kept
+                the space.
+              </p>
+            </div>
+          </div>
+        </details>
+        <details class="patch" id="kin-openapi">
+          <summary>
+            <strong>kin-openapi</strong><span>What happened to the old API route?</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div class="case-source">
+              <span>Go</span
+              ><a href="https://github.com/getkin/kin-openapi/pull/1547"
+                >Merged PR #1547 <span aria-hidden="true">↗</span></a
+              ><a href="#kin-openapi" class="permalink">Link to example</a>
+            </div>
+            <div class="behavior">
+              <pre><code>"/legacy/items": {"$ref":"#/paths/~1current~1items"}</code></pre>
+              <h3>Swagger 2 to OpenAPI 3</h3>
+              <div class="pair" aria-live="polite" aria-atomic="true">
+                <div>
+                  <span>Before</span>
+                  <div class="old"><samp>/legacy/items has no operations</samp></div>
+                </div>
+                <div>
+                  <span>After</span>
+                  <div class="new"><samp>GET /legacy/items resolves to /current/items</samp></div>
+                </div>
+              </div>
+              <p>
+                The converter dropped a local reference, leaving an API client with an empty route.
+                I kept references to top-level paths in the same file so the resolver can find the
+                original operation.
+              </p>
+            </div>
+          </div>
+        </details>
+        <details class="patch" id="cascadia">
+          <summary>
+            <strong>Cascadia</strong><span>Which option does the browser select?</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div class="case-source">
+              <span>Go</span
+              ><a href="https://github.com/andybalholm/cascadia/pull/115"
+                >Merged PR #115 <span aria-hidden="true">↗</span></a
+              ><a href="#cascadia" class="permalink">Link to example</a>
+            </div>
+            <div class="behavior">
+              <pre><code>&lt;select size=" 2 "&gt;&lt;option&gt;Tea&lt;/option&gt;&lt;/select&gt;</code></pre>
+              <h3>Matches for option:checked</h3>
+              <div class="pair" aria-live="polite" aria-atomic="true">
+                <div>
+                  <span>Before</span>
+                  <div class="old"><samp>Tea</samp></div>
+                </div>
+                <div>
+                  <span>After</span>
+                  <div class="new"><samp>No selection</samp></div>
+                </div>
+              </div>
+              <p>
+                With space around the number, the selector engine assumed a single-row menu and
+                returned the first option. Browsers read a two-row list with no selection. I changed
+                the parser to read the leading integer.
+              </p>
+            </div>
+          </div>
+        </details>
+        <details class="patch" id="nui">
+          <summary>
+            <strong>nui.nvim</strong><span>Why did closing a popup leave an empty buffer?</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div class="case-source">
+              <span>Lua</span
+              ><a href="https://github.com/MunifTanjim/nui.nvim/pull/423"
+                >Merged PR #423 <span aria-hidden="true">↗</span></a
+              ><a href="#nui" class="permalink">Link to example</a>
+            </div>
+            <div class="behavior">
+              <pre><code>popup:unmount()</code></pre>
+              <h3>Neovim with no listed buffers</h3>
+              <div class="pair" aria-live="polite" aria-atomic="true">
+                <div>
+                  <span>Before</span>
+                  <div class="old">
+                    <samp>Wipe buffer</samp><samp>Close window</samp><samp>1 stray buffer</samp>
+                  </div>
+                </div>
+                <div>
+                  <span>After</span>
+                  <div class="new">
+                    <samp>Close window</samp><samp>Wipe buffer</samp><samp>0 stray buffers</samp>
+                  </div>
+                </div>
+              </div>
+              <p>
+                Wiping a focused popup’s buffer forced Neovim to create a replacement. I reversed
+                the order so focus returns to the original window before the popup buffer
+                disappears.
+              </p>
+            </div>
+          </div>
+        </details>
+        <details class="patch" id="tmuxinator">
+          <summary>
+            <strong>tmuxinator</strong><span>Can Tab complete a project path with spaces?</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div class="case-source">
+              <span>Bash</span
+              ><a href="https://github.com/tmuxinator/tmuxinator/pull/1036"
+                >Merged PR #1036 <span aria-hidden="true">↗</span></a
+              ><a href="#tmuxinator" class="permalink">Link to example</a>
+            </div>
+            <div class="behavior">
+              <pre><code>tmuxinator start --project-config ./configs/d</code></pre>
+              <h3>Example completion with one matching file</h3>
+              <div class="pair" aria-live="polite" aria-atomic="true">
+                <div>
+                  <span>Before</span>
+                  <div class="old"><samp>No suggestions</samp></div>
+                </div>
+                <div>
+                  <span>After</span>
+                  <div class="new"><samp>./configs/design\ team.yml</samp></div>
+                </div>
+              </div>
+              <p>
+                The shell offered project names but missed configuration files. Bash now completes
+                paths after <code>--project-config</code> and <code>-p</code> for start, stop and
+                debug, including paths with spaces.
+              </p>
+            </div>
+          </div>
+        </details>
+        <details class="patch" id="vimtex">
+          <summary>
+            <strong>VimTeX</strong><span>Which citation does the cursor find next?</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div class="case-source">
+              <span>Vim script</span
+              ><a href="https://github.com/NvimTeX/vimtex/pull/3342"
+                >Merged PR #3342 <span aria-hidden="true">↗</span></a
+              ><a href="#vimtex" class="permalink">Link to example</a>
+            </div>
+            <div class="behavior">
+              <pre><code>\cite[23 note 3]{command} x \cite{citekey}</code></pre>
+              <h3>Next command from the left</h3>
+              <div class="pair" aria-live="polite" aria-atomic="true">
+                <div>
+                  <span>Before</span>
+                  <div class="old"><samp>\cite{citekey}</samp></div>
+                </div>
+                <div>
+                  <span>After</span>
+                  <div class="new"><samp>\cite[23 note 3]{command}</samp></div>
+                </div>
+              </div>
+              <p>
+                The editor skipped a citation if the brackets contained spaces. Its search now
+                handles several optional arguments and still recognizes commands without brackets.
+              </p>
+            </div>
+          </div>
+        </details>
+        <details class="patch" id="vim-airline">
+          <summary>
+            <strong>Vim Airline</strong><span>Why did an unsaved file still look clean?</span
+            ><span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="case">
+            <div class="case-source">
+              <span>Vim script</span
+              ><a href="https://github.com/vim-airline/vim-airline/pull/2780"
+                >Merged PR #2780 <span aria-hidden="true">↗</span></a
+              ><a href="#vim-airline" class="permalink">Link to example</a>
+            </div>
+            <div class="behavior">
+              <pre><code>:call setbufline(other_buffer, 1, "Updated")</code></pre>
+              <h3>Tabline after editing a background split</h3>
+              <div class="pair" aria-live="polite" aria-atomic="true">
+                <div>
+                  <span>Before</span>
+                  <div class="old">
+                    <samp>Active split unchanged</samp><samp>Other split clean</samp>
+                  </div>
+                </div>
+                <div>
+                  <span>After</span>
+                  <div class="new">
+                    <samp>Active split unchanged</samp><samp>Other split modified</samp>
+                  </div>
+                </div>
+              </div>
+              <p>
+                The cache only checked the active buffer. I included the modified state of each
+                displayed buffer so the tabline updates even if the cursor stays put.
+              </p>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a href="#byline">Jayant Jaiswal ↑</a>
+      <a href="https://github.com/jayantkjais">@jayantkjais on GitHub ↗</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 68" role="img" aria-labelledby="title">
+<title id="title">MoveLint · a file changes paths</title>
+<style>.ink{stroke:#193632}@media(prefers-color-scheme:dark){.ink{stroke:#f7efd8}}</style>
+<path class="ink" d="M8 52V13l28 24 25-25m-19 0h19v19" fill="none" stroke-width="8" stroke-linejoin="round"/>
+<path d="M47 42h20v20H47z" fill="#edaa21" stroke="#1b3532" stroke-width="4"/>
+<circle cx="8" cy="53" r="7" fill="#f5b629" stroke="#1b3532" stroke-width="3"/></svg>

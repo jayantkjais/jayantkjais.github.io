@@ -1,45 +1,40 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
-    />
-    <title>Jayant Jaiswal · Open-source projects and fixes</title>
-    <meta
-      name="description"
-      content="Step through a video, send a late reminder or try a ferry booking. Explore Jayant Jaiswal’s work on open-source software."
-    />
-    <meta property="og:title" content="Jayant Jaiswal · Open-source projects and fixes" />
-    <meta
-      property="og:description"
-      content="See how two frames of video revealed a rounding bug. Then try the fix yourself."
-    />
-    <meta name="referrer" content="no-referrer" />
-    <meta property="og:url" content="https://jayantkjais.github.io/" />
-    <meta property="og:type" content="website" />
-    <link rel="canonical" href="https://jayantkjais.github.io/" />
-    <link rel="icon" type="image/svg+xml" href="mark.svg" />
-    <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="main.css" />
-    <script type="module" src="app.js?v=2"></script>
-  </head>
-  <body>
-    <a class="skip" href="#examples">Skip to examples</a>
-    <header class="masthead">
-      <a class="brand" href="./" aria-label="jayantkjais, home"
-        ><img alt="" src="mark.svg" width="46" height="42" /><span>jayantkjais</span></a
-      >
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Jayant Jaiswal · Open-source tools for photos, tabs and code</title>
+  <meta name="description" content="Try Jayant Jaiswal’s five open-source tools. Inspect AI image credentials, verify a photo backup, recover tabs, rehearse a deploy or check a file move.">
+  <link rel="canonical" href="https://jayantkjais.github.io/">
+  <meta property="og:title" content="Jayant Jaiswal · Five tools you can try">
+  <meta property="og:description" content="What disappears when you save a JPEG, copy your photos or switch browsers? Try five working examples with sample files.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jayantkjais.github.io/">
+  <meta property="og:image" content="https://jayantkjais.github.io/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jayant Jaiswal and five of his open-source tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#tools">Skip to the five tools</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="jayantkjais, back to top">
+        <img src="mark.svg" alt="" width="39" height="34"><span>jayantkjais</span>
+      </a>
       <nav aria-label="Main">
-        <a href="#examples">Demos</a>
-        <a href="#patches">Fixes</a>
-        <a href="https://github.com/jayantkjais" class="gh"
-          >GitHub <span aria-hidden="true">↗</span></a
-        >
+        <a href="#tools">Tools</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/jayantkjais" class="github">GitHub <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <button hidden id="night" type="button" aria-label="Night mode" aria-pressed="false">
           <svg
             width="20"
@@ -62,436 +57,207 @@
           </svg>
         </button>
       </nav>
-    </header>
-
-    <main>
-      <section class="intro" aria-labelledby="byline">
-        <a href="https://github.com/jayantkjais" class="portrait" aria-label="Jayant on GitHub"
-          ><img
-            src="jayant.jpeg"
-            alt="Jayant pointing at his name"
-            width="146"
-            height="146"
-            fetchpriority="high"
-        /></a>
-        <div class="bio">
-          <h1 id="byline">Jayant Jaiswal<span>.</span></h1>
-          <p>I fix bugs in open-source software, from video tools to text editors. I made a few small demos so you can try the fixes yourself.</p>
-        </div>
-      </section>
-      <nav class="views" id="examples" aria-label="Try an example">
-        <a id="film-tab" href="#video">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 4v16M18 4v16M2 9h4M2 15h4M18 9h4M18 15h4m-12-3h12"/></svg>
-          <span>Video<span class="long-name"> timestamp</span></span>
-        </a>
-        <a id="planner-tab" href="#tonight">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>
-          <span>Planner<span class="long-name"> reminder</span></span>
-        </a>
-        <a id="booking-tab" href="#pathlift">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6V6a1 1 0 0 1 1-1ZM15 5v3m0 3v2m0 3v3"/></svg>
-          <span class="long-name">Ferry booking</span><span class="short-name">Booking</span>
-        </a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap intro">
+      <img class="portrait" width="172" height="172" src="jayant.jpeg" alt="Jayant pointing to his name" fetchpriority="high">
+      <div>
+        <h1>Jayant Jaiswal</h1>
+        <p>I build open-source tools for photos, tabs and code. Try all five with sample files.</p>
+      </div>
+    </div>
+    <div class="wrap" id="tools">
+      <nav class="projects" aria-label="Choose a tool">
+          <a class="project-link" href="#frameassay" id="link-frameassay">
+            <img src="tools/frameassay.svg" width="29" height="29" alt="">
+            <span class="long">AI images & video</span><span class="short">Media</span><span class="sr"> · FrameAssay</span>
+          </a>
+          <a class="project-link" href="#keepsake-check" id="link-keepsake-check">
+            <img src="tools/keepsake-check.svg" width="29" height="29" alt="">
+            <span class="long">Photo backups</span><span class="short">Backup</span><span class="sr"> · Keepsake Check</span>
+          </a>
+          <a class="project-link" href="#tabspool" id="link-tabspool">
+            <img src="tools/tabspool.svg" width="29" height="29" alt="">
+            <span class="long">Browser tabs</span><span class="short">Tabs</span><span class="sr"> · Tabspool</span>
+          </a>
+          <a class="project-link" href="#pathlift" id="link-pathlift">
+            <img src="tools/pathlift.svg" width="29" height="29" alt="">
+            <span class="long">Site updates</span><span class="short">Sites</span><span class="sr"> · Pathlift</span>
+          </a>
+          <a class="project-link" href="#movelint" id="link-movelint">
+            <img src="tools/movelint.svg" width="29" height="29" alt="">
+            <span class="long">Code review</span><span class="short">Code</span><span class="sr"> · MoveLint</span>
+          </a>
       </nav>
-      <section class="feature" id="video" aria-labelledby="film-title">
+      <article class="project" id="frameassay" aria-labelledby="title-frameassay">
         <div class="story">
-          <span class="project-name">Video Sense</span>
-          <h2 id="film-title">Why did the timer show 0:60?</h2>
-          <p>The preview showed 59.96 seconds as 0:60.0. It rounded the seconds up to 60 and left the minutes at zero.</p>
+          <h2 id="title-frameassay"><a href="https://jayantkjais.github.io/frameassay/">FrameAssay <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
+          <p class="question">Where did the AI label go?</p>
+          <p class="example-copy">Google signed this AI image. The JPEG lost that record. Drag to compare the files, then reveal the pixel changes.</p>
         </div>
-        <div class="pass-shell">
-          <div class="film" data-error="true">
-            <div class="readout"><span id="frame-no">Frame 1797</span><span id="raw">59.960 s</span></div>
-            <div class="strip" aria-hidden="true">
-              <div class="frames"><i></i><i></i><i></i></div>
+        <div class="work" role="group" aria-label="FrameAssay sample">
+          <div class="assay surface">
+            <div class="viewer">
+              <div class="readings" id="records" hidden>
+                <div><strong>PNG</strong><span></span></div>
+                <div><strong>JPEG</strong><span></span></div>
+              </div>
+              <div class="comparison" id="compare">
+                <img class="jpeg" hidden alt="An eagle lifting a fish from a river" fetchpriority="high">
+                <canvas hidden aria-hidden="true"></canvas>
+                <img class="png" alt="" hidden>
+                <div class="split-line" aria-hidden="true"><span><svg width="24" height="20" viewBox="0 0 24 20" fill="none"><path d="m8 5-5 5 5 5m8-10 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span></div>
+                <input type="range" min="1" max="99" value="64" aria-label="Original image revealed" aria-describedby="records image-note" id="wipe" disabled>
+              </div>
             </div>
-            <div class="stamps">
-              <div><span>Before</span><strong id="old-stamp">0:60.0</strong></div>
-              <div><span>After</span><strong id="fixed-stamp">1:00.0</strong></div>
-            </div>
-            <div class="transport" data-controls hidden>
-              <button id="back-frame" aria-label="Previous frame" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5 9 12l9 7z"/></svg>
-              </button>
-              <label class="sr" for="frame">Video frame</label>
-              <input type="range" id="frame" min="1770" max="1824" value="1797">
-              <button id="forward-frame" aria-label="Next frame" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7z"/></svg>
-              </button>
+            <div class="footstrip"><span id="image-note" role="status">Loading the original…</span>
+              <button id="diff" disabled>Show differences</button>
             </div>
           </div>
-          <div class="pass-notes" data-controls hidden>
-            <span>Drag to change the frame.</span>
-            <button id="frame-reset" type="button">Step back</button>
-          </div>
         </div>
-        <div class="story follow-up">
-          <p>I changed the preview to round the whole timestamp first. Step back a frame to see how easy this was to miss.</p>
-          <div class="actions">
-            <a href="https://github.com/clean09/video-sense/pull/78">Read the fix <span aria-hidden="true">↗</span></a>
-          </div>
+        <div class="links">
+          <a class="primary" href="https://jayantkjais.github.io/frameassay/?example=eagle&compare=jpeg">Inspect both files <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="repo" href="https://github.com/jayantkjais/frameassay" aria-label="FrameAssay on GitHub">GitHub <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-      </section>
-      <section class="feature" id="tonight" aria-labelledby="plan-title">
+        <noscript><p>Check a photo or a video for signs of AI generation. Follow the link to open the tool with JavaScript enabled.</p></noscript>
+      </article>
+      <article class="project" id="keepsake-check" aria-labelledby="title-keepsake-check">
         <div class="story">
-          <span class="project-name">Daybook Planner</span>
-          <h2 id="plan-title">When exactly is “tonight”?</h2>
-          <p>You type “pick up parcel tonight” at 10:30 pm. The planner’s evening slot ended at 9. Where should it put the task?</p>
+          <h2 id="title-keepsake-check"><a href="https://jayantkjais.github.io/keepsake-check/">Keepsake Check <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
+          <p class="question">Can I erase the card?</p>
+          <p class="example-copy">All four photos made it to the drive. Check the six original files to see if the clip and caption made it too.</p>
         </div>
-        <div class="pass-shell">
-          <div class="planner">
-            <div class="plan-head">
-              <span class="dial" aria-hidden="true"><i></i></span>
-              <div><label for="sent">Time sent</label><strong id="send-time">22:30</strong></div>
+        <div class="work" role="group" aria-label="Keepsake Check sample">
+          <div class="copies surface">
+            <div class="prints">
+              <figure><img data-src="tools/sail.jpg" alt="A sailboat on a misty sea" loading="lazy"><figcaption>At sea</figcaption></figure>
+              <figure><img data-src="tools/harbour.jpg" alt="Boats in the harbour" loading="lazy"><figcaption>Vernazza</figcaption></figure>
+              <figure><img data-src="tools/coast.jpg" alt="Waves breaking against the rocks in Vernazza" loading="lazy"><figcaption>Coast</figcaption></figure>
             </div>
-            <div class="note">
-              <span>Pick up parcel <mark>tonight</mark></span>
-              <strong id="slot">22:30 – midnight</strong>
+            <div class="receipt" id="audit" hidden>
+              <h3 id="receipt-title"></h3><ul></ul>
             </div>
-            <div class="send-scale" data-controls hidden>
-              <input type="range" id="sent" min="720" max="1439" value="1350">
-              <div><span>Noon</span><span>Midnight</span></div>
+            <div class="footstrip">
+              <span id="count" role="status">6 files · 5 copies</span>
+              <button id="scan" disabled>Check backup</button>
             </div>
           </div>
-          <div class="pass-notes" data-controls hidden>
-            <span>Change the time you send it.</span>
-            <button id="late" type="button">Try 15:00</button>
-          </div>
         </div>
-        <div class="story follow-up">
-          <p>I made “tonight” use the same hours as “this evening.” From 9 pm on, the planner uses what’s left of the day. An exact time still takes priority.</p>
-          <div class="actions">
-            <a href="https://github.com/Reeju2019/daybook-planner/pull/24">Read the fix <span aria-hidden="true">↗</span></a>
-          </div>
+        <div class="links">
+          <a class="primary" href="https://jayantkjais.github.io/keepsake-check/?example=coast">See the full report <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="repo" href="https://github.com/jayantkjais/keepsake-check" aria-label="Keepsake Check on GitHub">GitHub <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-      </section>
-      <section id="pathlift" aria-labelledby="project" class="feature">
+        <noscript><p>Compare two photo folders, including motion clips and metadata. Follow the link to open the tool with JavaScript enabled.</p></noscript>
+      </article>
+      <article class="project" id="tabspool" aria-labelledby="title-tabspool">
         <div class="story">
-          <span class="project-name">Pathlift</span>
-          <h2 id="project">Where did the seat map go?</h2>
-          <p>The ferry site updates while you’re booking a ticket. Check the seats in the tab you already had open.</p>
+          <h2 id="title-tabspool"><a href="https://jayantkjais.github.io/tabspool/">Tabspool <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
+          <p class="question">Which tabs are missing?</p>
+          <p class="example-copy">The old browser saved 17 links. Two are repeats and five are in the new browser. Save the rest as bookmarks.</p>
         </div>
-        <div class="pass-shell">
-          <article aria-labelledby="trip" id="ticket" class="ticket">
-            <header class="trip-top">
-              <strong>Alder Ferry</strong>
-              <span>Booking demo</span>
-            </header>
-            <div class="trip-body">
-              <h3 id="trip">Old Harbour <span aria-hidden="true">→</span><span class="sr">to</span> Alder Island</h3>
-              <div class="fare"><span>One adult · One way</span><strong>£8.00</strong></div>
-            </div>
-            <div class="stub">
-              <div class="availability" role="status" aria-live="polite" aria-atomic="true">
-                <strong id="result">Upper deck</strong>
-                <span id="explain">The site just updated. This tab is still open.</span>
+        <div class="work" role="group" aria-label="Tabspool sample">
+          <div class="tabsheet surface">
+            <div class="window">
+              <div class="window-bar"><i></i><i></i><i></i><strong>Browser recovery</strong></div>
+              <div id="lists">
+                <div class="overlap" aria-hidden="true">
+                  <div class="old-tabs"><b>17</b><span>Exported</span></div>
+                  <div class="new-tabs"><b>5</b><span>Saved</span></div>
+                </div>
               </div>
-              <div id="places" role="group" aria-label="Upper deck seats" hidden></div>
-              <div class="try" id="trial" hidden>
-                <button id="run" type="button">Check available seats</button>
-                <button id="reload" type="button" hidden>Reload tab</button>
+              <div id="bookmarks" hidden>
+                <fieldset><legend>Save missing bookmarks</legend></fieldset>
               </div>
-              <noscript><a href="https://jayantkjais.github.io/pathlift/#booking">See the sample visit ↗</a></noscript>
             </div>
-          </article>
-          <div class="pass-notes">
-            <a href="https://jayantkjais.github.io/pathlift/#booking">Replay in Pathlift <span aria-hidden="true">↗</span></a>
-            <button id="reset" type="button" hidden>Start over</button>
+            <div class="footstrip"><span id="tab-note" role="status">Two sample lists</span><button id="find-tabs" disabled>Find missing tabs</button>
+              <button id="export-tabs" hidden>Save HTML</button>
+            </div>
           </div>
         </div>
-        <div class="story follow-up">
-          <p>The new site removed a file the old page still needs. I built a tool to spot these gaps before a release. It compares two builds in your browser.</p>
-          <div class="actions">
-            <a href="https://jayantkjais.github.io/pathlift/">Check your build <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/jayantkjais/pathlift">GitHub <span aria-hidden="true">↗</span></a>
+        <div class="links">
+          <a class="primary" href="https://jayantkjais.github.io/tabspool/">Compare your lists <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="repo" href="https://github.com/jayantkjais/tabspool" aria-label="Tabspool on GitHub">GitHub <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <noscript><p>Recover missing bookmarks without reopening every tab. Follow the link to open the tool with JavaScript enabled.</p></noscript>
+      </article>
+      <article class="project" id="pathlift" aria-labelledby="title-pathlift">
+        <div class="story">
+          <h2 id="title-pathlift"><a href="https://jayantkjais.github.io/pathlift/">Pathlift <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
+          <p class="question">Can I still pick a seat?</p>
+          <p class="example-copy">A ferry site updates while you’re booking. Check seats in the old tab, then restore the missing file and try again.</p>
+        </div>
+        <div class="work" role="group" aria-label="Pathlift sample">
+          <div class="crossing surface">
+            <div class="ticket" id="pass">
+              <div class="stub"><img src="tools/ferry.svg" alt="" width="82" height="45">
+                <div><h3>Alder Ferry</h3><span>Upper deck</span></div><span class="fare">01<br>ADULT</span></div>
+              <div class="seat-result" role="status"><strong id="seat-title">Choose a seat</strong><span id="seat-note">You have one adult ticket.</span></div>
+              <div class="seats" role="group" aria-label="Available seats"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="footstrip"><span id="phase">Old tab</span><button id="start-again" hidden>Reset</button>
+              <button id="seats" disabled>Check seats</button>
+            </div>
           </div>
         </div>
-      </section>
-      <section id="patches" aria-labelledby="patch-title">
-        <div class="headline">
-          <h2 id="patch-title">Inside the fixes</h2>
+        <div class="links">
+          <a class="primary" href="https://jayantkjais.github.io/pathlift/#specimen">Replay the update <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="repo" href="https://github.com/jayantkjais/pathlift" aria-label="Pathlift on GitHub">GitHub <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-        <p>Open an example to see what changed in a shell command, an editor or an API. Each one links to the original pull request.</p>
-        <details class="patch" id="vim-table-mode">
-          <summary>
-            <strong>Vim Table Mode</strong><span>How many cells are in this CSV row?</span
-            ><span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div class="case-source">
-              <span>Vim script</span
-              ><a href="https://github.com/dhruvasagar/vim-table-mode/pull/254"
-                >Merged PR #254 <span aria-hidden="true">↗</span></a
-              ><a href="#vim-table-mode" class="permalink">Link to example</a>
-            </div>
-            <div class="behavior">
-              <div class="examples" role="group" aria-label="Example CSV row" hidden>
-                <button type="button" aria-pressed="true">City</button
-                ><button type="button" aria-pressed="false">Numbers</button
-                ><button type="button" aria-pressed="false">Literal text</button>
+        <noscript><p>Rehearse a deployment or rollback with two site builds. Follow the link to open the tool with JavaScript enabled.</p></noscript>
+      </article>
+      <article class="project" id="movelint" aria-labelledby="title-movelint">
+        <div class="story">
+          <h2 id="title-movelint"><a href="https://jayantkjais.github.io/movelint/">MoveLint <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></h2>
+          <p class="question">Who gets the review?</p>
+          <p class="example-copy">Moving <code>refund.ts</code> can change who reviews it and which tests run. Try both folders to see which rules follow the file.</p>
+        </div>
+        <div class="work" role="group" aria-label="MoveLint sample">
+          <div class="plan surface">
+            <div class="route" data-lost="true">
+              <svg viewBox="0 0 328 88" fill="none" width="328" height="88" aria-hidden="true">
+                <path d="M62 66H81C135 66 114 23 163 23S194 66 247 66H266" stroke="#82816b" stroke-dasharray="4 4" stroke-width="2"/>
+                <g id="file-symbol">
+                  <path d="M145 5h24l12 12v29h-36z" fill="#fffef3" stroke="#243e36" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M169 5v12h12m-28 8h21m-21 7h15" stroke="#243e36" stroke-width="2"/>
+                </g>
+                <g fill="#edb63f" stroke="#2d453d" stroke-width="2.5" stroke-linejoin="round">
+                  <path id="safe-folder" d="M6 74V29h20l6 7h28v38zM6 74 13 44h52l-6 30Z"/>
+                  <path id="other-folder" d="M263 74V29h20l6 7h28v38zM263 74l7-30h52l-6 30Z"/>
+                </g>
+              </svg>
+              <div class="destinations" role="group" aria-label="Destination folder for refund.ts">
+                <button data-path="service" aria-pressed="false" disabled>payments</button>
+                <button data-path="package" aria-pressed="true" disabled>packages</button>
               </div>
-              <pre><code>"York, PA, USA",24</code></pre>
-              <h3>Vim 9.1 · Tableize</h3>
-              <div class="pair" aria-live="polite" aria-atomic="true">
-                <div>
-                  <span>Before</span>
-                  <div class="old"><samp>"York</samp><samp>PA, USA"</samp><samp>24</samp></div>
-                </div>
-                <div>
-                  <span>After</span>
-                  <div class="new"><samp>"York, PA, USA"</samp><samp>24</samp></div>
-                </div>
+              <div role="status" class="policy">
+                <strong id="file-name">packages/refunds/refund.ts</strong>
+                <dl><div><dt>Reviewer</dt><dd>@platform</dd></div><div><dt>Payments tests</dt><dd>Skipped</dd></div><div><dt>Folder guide</dt><dd>Lost</dd></div></dl>
               </div>
-              <p>
-                The city name contains two commas. The old command protected just one of them. The
-                fix reads the full quoted field and splits at the comma before 24.
-              </p>
             </div>
+            <div class="footstrip"><span id="move-note">3 rules change</span><button id="move" disabled>Try payments</button></div>
           </div>
-        </details>
-        <details class="patch" id="oh-my-zsh">
-          <summary>
-            <strong>Oh My Zsh</strong><span>Can a helper pass a name with a space intact?</span
-            ><span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div class="case-source">
-              <span>Zsh</span
-              ><a href="https://github.com/ohmyzsh/ohmyzsh/pull/14398"
-                >Merged PR #14398 <span aria-hidden="true">↗</span></a
-              ><a href="#oh-my-zsh" class="permalink">Link to example</a>
-            </div>
-            <div class="behavior">
-              <pre><code>auownloc "one file" two</code></pre>
-              <h3>Arguments with SH_WORD_SPLIT on</h3>
-              <div class="pair" aria-live="polite" aria-atomic="true">
-                <div>
-                  <span>Before</span>
-                  <div class="old"><samp>one</samp><samp>file</samp><samp>two</samp></div>
-                </div>
-                <div>
-                  <span>After</span>
-                  <div class="new"><samp>one file</samp><samp>two</samp></div>
-                </div>
-              </div>
-              <p>
-                The Arch Linux plugin passed each argument to another program. With word splitting
-                on, the shell treated part of a filename as a separate argument. Quoting
-                <code>"$@"</code> preserves the boundary. The default Zsh configuration already kept
-                the space.
-              </p>
-            </div>
-          </div>
-        </details>
-        <details class="patch" id="kin-openapi">
-          <summary>
-            <strong>kin-openapi</strong><span>What happened to the old API route?</span
-            ><span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div class="case-source">
-              <span>Go</span
-              ><a href="https://github.com/getkin/kin-openapi/pull/1547"
-                >Merged PR #1547 <span aria-hidden="true">↗</span></a
-              ><a href="#kin-openapi" class="permalink">Link to example</a>
-            </div>
-            <div class="behavior">
-              <pre><code>"/legacy/items": {"$ref":"#/paths/~1current~1items"}</code></pre>
-              <h3>Swagger 2 to OpenAPI 3</h3>
-              <div class="pair" aria-live="polite" aria-atomic="true">
-                <div>
-                  <span>Before</span>
-                  <div class="old"><samp>/legacy/items has no operations</samp></div>
-                </div>
-                <div>
-                  <span>After</span>
-                  <div class="new"><samp>GET /legacy/items resolves to /current/items</samp></div>
-                </div>
-              </div>
-              <p>
-                The converter dropped a local reference, leaving an API client with an empty route.
-                I kept references to top-level paths in the same file so the resolver can find the
-                original operation.
-              </p>
-            </div>
-          </div>
-        </details>
-        <details class="patch" id="cascadia">
-          <summary>
-            <strong>Cascadia</strong><span>Which option does the browser select?</span
-            ><span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div class="case-source">
-              <span>Go</span
-              ><a href="https://github.com/andybalholm/cascadia/pull/115"
-                >Merged PR #115 <span aria-hidden="true">↗</span></a
-              ><a href="#cascadia" class="permalink">Link to example</a>
-            </div>
-            <div class="behavior">
-              <pre><code>&lt;select size=" 2 "&gt;&lt;option&gt;Tea&lt;/option&gt;&lt;/select&gt;</code></pre>
-              <h3>Matches for option:checked</h3>
-              <div class="pair" aria-live="polite" aria-atomic="true">
-                <div>
-                  <span>Before</span>
-                  <div class="old"><samp>Tea</samp></div>
-                </div>
-                <div>
-                  <span>After</span>
-                  <div class="new"><samp>No selection</samp></div>
-                </div>
-              </div>
-              <p>
-                With space around the number, the selector engine assumed a single-row menu and
-                returned the first option. Browsers read a two-row list with no selection. I changed
-                the parser to read the leading integer.
-              </p>
-            </div>
-          </div>
-        </details>
-        <details class="patch" id="nui">
-          <summary>
-            <strong>nui.nvim</strong><span>Why did closing a popup leave an empty buffer?</span
-            ><span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div class="case-source">
-              <span>Lua</span
-              ><a href="https://github.com/MunifTanjim/nui.nvim/pull/423"
-                >Merged PR #423 <span aria-hidden="true">↗</span></a
-              ><a href="#nui" class="permalink">Link to example</a>
-            </div>
-            <div class="behavior">
-              <pre><code>popup:unmount()</code></pre>
-              <h3>Neovim with no listed buffers</h3>
-              <div class="pair" aria-live="polite" aria-atomic="true">
-                <div>
-                  <span>Before</span>
-                  <div class="old">
-                    <samp>Wipe buffer</samp><samp>Close window</samp><samp>1 stray buffer</samp>
-                  </div>
-                </div>
-                <div>
-                  <span>After</span>
-                  <div class="new">
-                    <samp>Close window</samp><samp>Wipe buffer</samp><samp>0 stray buffers</samp>
-                  </div>
-                </div>
-              </div>
-              <p>
-                Wiping a focused popup’s buffer forced Neovim to create a replacement. I reversed
-                the order so focus returns to the original window before the popup buffer
-                disappears.
-              </p>
-            </div>
-          </div>
-        </details>
-        <details class="patch" id="tmuxinator">
-          <summary>
-            <strong>tmuxinator</strong><span>Can Tab complete a project path with spaces?</span
-            ><span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div class="case-source">
-              <span>Bash</span
-              ><a href="https://github.com/tmuxinator/tmuxinator/pull/1036"
-                >Merged PR #1036 <span aria-hidden="true">↗</span></a
-              ><a href="#tmuxinator" class="permalink">Link to example</a>
-            </div>
-            <div class="behavior">
-              <pre><code>tmuxinator start --project-config ./configs/d</code></pre>
-              <h3>Example completion with one matching file</h3>
-              <div class="pair" aria-live="polite" aria-atomic="true">
-                <div>
-                  <span>Before</span>
-                  <div class="old"><samp>No suggestions</samp></div>
-                </div>
-                <div>
-                  <span>After</span>
-                  <div class="new"><samp>./configs/design\ team.yml</samp></div>
-                </div>
-              </div>
-              <p>
-                The shell offered project names but missed configuration files. Bash now completes
-                paths after <code>--project-config</code> and <code>-p</code> for start, stop and
-                debug, including paths with spaces.
-              </p>
-            </div>
-          </div>
-        </details>
-        <details class="patch" id="vimtex">
-          <summary>
-            <strong>VimTeX</strong><span>Which citation does the cursor find next?</span
-            ><span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div class="case-source">
-              <span>Vim script</span
-              ><a href="https://github.com/NvimTeX/vimtex/pull/3342"
-                >Merged PR #3342 <span aria-hidden="true">↗</span></a
-              ><a href="#vimtex" class="permalink">Link to example</a>
-            </div>
-            <div class="behavior">
-              <pre><code>\cite[23 note 3]{command} x \cite{citekey}</code></pre>
-              <h3>Next command from the left</h3>
-              <div class="pair" aria-live="polite" aria-atomic="true">
-                <div>
-                  <span>Before</span>
-                  <div class="old"><samp>\cite{citekey}</samp></div>
-                </div>
-                <div>
-                  <span>After</span>
-                  <div class="new"><samp>\cite[23 note 3]{command}</samp></div>
-                </div>
-              </div>
-              <p>
-                The editor skipped a citation if the brackets contained spaces. Its search now
-                handles several optional arguments and still recognizes commands without brackets.
-              </p>
-            </div>
-          </div>
-        </details>
-        <details class="patch" id="vim-airline">
-          <summary>
-            <strong>Vim Airline</strong><span>Why did an unsaved file still look clean?</span
-            ><span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <div class="case">
-            <div class="case-source">
-              <span>Vim script</span
-              ><a href="https://github.com/vim-airline/vim-airline/pull/2780"
-                >Merged PR #2780 <span aria-hidden="true">↗</span></a
-              ><a href="#vim-airline" class="permalink">Link to example</a>
-            </div>
-            <div class="behavior">
-              <pre><code>:call setbufline(other_buffer, 1, "Updated")</code></pre>
-              <h3>Tabline after editing a background split</h3>
-              <div class="pair" aria-live="polite" aria-atomic="true">
-                <div>
-                  <span>Before</span>
-                  <div class="old">
-                    <samp>Active split unchanged</samp><samp>Other split clean</samp>
-                  </div>
-                </div>
-                <div>
-                  <span>After</span>
-                  <div class="new">
-                    <samp>Active split unchanged</samp><samp>Other split modified</samp>
-                  </div>
-                </div>
-              </div>
-              <p>
-                The cache only checked the active buffer. I included the modified state of each
-                displayed buffer so the tabline updates even if the cursor stays put.
-              </p>
-            </div>
-          </div>
-        </details>
-      </section>
-    </main>
-    <footer>
-      <a href="#byline">Jayant Jaiswal ↑</a>
-      <a href="https://github.com/jayantkjais">@jayantkjais on GitHub ↗</a>
-    </footer>
-  </body>
+        </div>
+        <div class="links">
+          <a class="primary" href="https://jayantkjais.github.io/movelint/">Check another move <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="repo" href="https://github.com/jayantkjais/movelint" aria-label="MoveLint on GitHub">GitHub <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <noscript><p>See which project rules a file would lose before moving it. Follow the link to open the tool with JavaScript enabled.</p></noscript>
+      </article>
+    </div>
+  </main>
+  <footer id="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <div class="bio">
+        <p>I own GOPIKD and write software in TypeScript, JavaScript and Python.</p>
+        <p>A camera roll or a list of open tabs can say a lot about someone. I built these tools so you can work with your files without sending them to me.</p>
+      </div>
+      <div class="contact">
+        <a href="https://github.com/jayantkjais">Find me on GitHub <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>
