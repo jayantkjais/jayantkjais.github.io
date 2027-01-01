@@ -675,6 +675,7 @@ legend { font-size: .87rem; color: #4e5871; padding: 0; }
   .intro { gap: .8rem; }
   h1 { font-size: 2.28rem; }
   .readings { font-size: .79rem; }
+  .policy strong { font-size: .84rem; }
 }
 @media (max-width: 19rem) {
   header nav { flex-wrap: wrap; gap: .3rem .78rem; }

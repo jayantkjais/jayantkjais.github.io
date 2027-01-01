@@ -28,6 +28,17 @@ The [sample and matcher](./tools/movelint/) come from [MoveLint 0.2.1](https://g
 
 The [site code](../LICENSE) uses the MIT license. The portrait is Jayant’s GitHub photo and is outside the code license. [Bricolage Grotesque](fonts/bricolage-OFL.txt), [Public Sans](fonts/public-sans-OFL.txt) and [JetBrains Mono](fonts/jetbrains-mono-OFL.txt) use the SIL Open Font License. See the [sample and component notices](tools/README.md).
 
+## Browser checks
+
+Use Node.js 22 or later and Chrome. These checks run the local examples, exercise keyboard focus, read a downloaded bookmarks file and test a retry when an image no longer matches its report. Every page request is intercepted locally.
+
+```sh
+npm ci --ignore-scripts --no-bin-links
+npm run test:browser
+```
+
+Set `CHROME_BIN` to the path of a Chromium executable if Chrome is installed outside its usual location. Playwright is used only for development.
+
 ## Older bookmarks
 
 Earlier links to the video, planner and specific changes resolve to [the original examples](https://jayantkjais.github.io/examples.html). The demonstration of the booking problem is also available on the home page.

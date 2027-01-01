@@ -292,7 +292,13 @@ function setupMove({ checkMove }) {
       button.setAttribute('aria-pressed', String(button.dataset.path === target));
     }
     const [owner, tests, guide] = route.querySelectorAll('dd');
-    get('file-name').textContent = result.path;
+    const parts = result.path.split('/');
+    const path = document.createDocumentFragment();
+    for (const part of parts) {
+      if (path.firstChild) path.append('/', document.createElement('wbr'));
+      path.append(part);
+    }
+    get('file-name').replaceChildren(path);
     owner.textContent = result.owners;
     tests.textContent = result.tests ? 'Run' : 'Skipped';
     guide.textContent = result.guide ? 'Kept' : 'Lost';
