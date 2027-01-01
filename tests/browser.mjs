@@ -67,7 +67,23 @@ for (const [width, height] of [[320, 568], [390, 844], [1366, 768]]) {
     }
 
     await p.press('#wipe', 'ArrowLeft');
-    await p.click('#diff');
+    if (width < 600) {
+      const swipe = p.locator('#wipe');
+      await swipe.scrollIntoViewIfNeeded();
+      const box = await swipe.boundingBox();
+      const input = await p.context().newCDPSession(p);
+      const touch = fraction => [{ x: box.x + fraction * box.width, y: box.y + box.height / 2 }];
+      await input.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: touch(.7) });
+      for (const step of [.6, .45, .3]) {
+        await input.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: touch(step) });
+      }
+      await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await input.detach();
+      assert.ok(Number(await swipe.inputValue()) < 45);
+      await p.tap('#diff');
+    } else {
+      await p.click('#diff');
+    }
     assert.ok(await p.isVisible('canvas'));
     await check('frameassay');
 
@@ -129,4 +145,18 @@ test('a changed original never inherits the saved credential and can be retried'
   await p.waitForSelector('#wipe:enabled');
   assert.ok(await p.isVisible('#records'));
   assert.equal(await p.evaluate(() => document.activeElement.id), 'diff');
+});
+
+test('only the slider takes pointer input over the comparison', async t => {
+  const p = await open(t, 390, 844);
+  await p.goto(origin);
+  await p.waitForSelector('#wipe:enabled');
+  for (const layer of ['img.jpeg', 'img.png', 'canvas', '.split-line']) {
+    const events = await p.locator('#compare ' + layer).evaluate(el => getComputedStyle(el).pointerEvents);
+    assert.equal(events, 'none', layer);
+  }
+  await p.tap('#night');
+  await p.tap('#diff');
+  await p.tap('#diff');
+  assert.ok(await p.isHidden('canvas'));
 });
