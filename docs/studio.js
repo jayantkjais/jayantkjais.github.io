@@ -323,7 +323,7 @@ const archive = new Set([
 function setupPortfolio() {
   setupTheme();
   const tasks = new Map([
-    ['frameassay', setupAssay()], ['keepsake-check', setupBackup],
+    ['frameassay', setupAssay()], ['rollpair', setupBackup],
     ['tabspool', () => import('./tabs-example.js').then(setupTabs)],
     ['pathlift', () => import('./ticket.js').then(setupFerry)],
     ['movelint', () => import('./move-example.js').then(setupMove)],

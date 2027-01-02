@@ -15,7 +15,7 @@ test('each project has a local exercise, a live tool and its repository', () => 
   for (const [, anchor] of markup.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(anchor), anchor);
 
   const links = Array.from(markup.matchAll(/class="project-link" href="#([\w-]+)"/g), m => m[1]);
-  assert.deepEqual(links, ['frameassay', 'keepsake-check', 'tabspool', 'pathlift', 'movelint']);
+  assert.deepEqual(links, ['frameassay', 'rollpair', 'tabspool', 'pathlift', 'movelint']);
   for (const id of links) {
     const article = markup.split('<article class="project" id="' + id + '"')[1].split('</article>')[0];
     assert.ok(article.includes('https://github.com/jayantkjais/' + id + '"'));

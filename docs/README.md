@@ -8,9 +8,9 @@ The [original](tools/eagle.png) and [JPEG](tools/eagle-copy.jpg) come from the [
 
 The slider reveals two aligned files. **Show differences** multiplies the absolute difference in each RGB channel by ten and clips it at 255. This shows the effect of compression. It cannot identify a generator. The portfolio uses the recorded labels and never downloads model files. The [full app](https://jayantkjais.github.io/frameassay/) runs new inspections on your device. A first standard inspection needs roughly 116 MB of downloads.
 
-## Keepsake Check
+## Rollpair
 
-The [coastal example](https://github.com/jayantkjais/keepsake-check/tree/v1.1.1/examples) assembles six originals and five copies in memory. SHA-256 identifies three unchanged files and a fourth that moved. The backup omits a motion clip and contains a modified caption file. The portfolio uses Web Crypto for these small files. The full tool reads large files in chunks.
+The [coastal example](https://github.com/jayantkjais/rollpair/tree/main/examples) assembles six originals and five copies in memory. SHA-256 identifies three unchanged files and a fourth that moved. The backup omits a motion clip and contains a modified caption file. The portfolio uses Web Crypto for these small files. The full tool reads large files in chunks.
 
 ## Tabspool
 

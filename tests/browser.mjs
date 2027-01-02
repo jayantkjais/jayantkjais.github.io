@@ -91,7 +91,7 @@ for (const [width, height] of [[320, 568], [390, 844], [1366, 768]]) {
     await p.click('#scan');
     await p.waitForSelector('#audit:visible');
     assert.equal(await p.innerText('#count'), '4 of 6 match');
-    await check('keepsake-check');
+    await check('rollpair');
 
     await select('tabspool');
     await p.waitForSelector('#find-tabs:enabled');

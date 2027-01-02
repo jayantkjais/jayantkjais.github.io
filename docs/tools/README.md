@@ -3,7 +3,7 @@
 The five names and marks refer to the projects linked from the [portfolio](../README.md).
 
 - [FrameAssay](https://github.com/jayantkjais/frameassay/tree/v0.4.0) provided the aperture mark and comparison pair. The original eagle is file 0007 in [ash12321’s Nano Banana Pro image collection](https://huggingface.co/datasets/ash12321/nano-banana-pro-generated-1k/tree/01f43edd35eb2f47f5ea77cfb223d173083d61ad). The copy is a browser JPEG export at quality 75. Its image license is included below.
-- [Keepsake Check](https://github.com/jayantkjais/keepsake-check/tree/v1.1.1) provided the print mark, sample files and the artificial postcard still and motion pair.
+- [Rollpair](https://github.com/jayantkjais/rollpair/tree/main) provided the owl mark, sample files and the artificial postcard still and motion pair.
 - [Tabspool](https://github.com/jayantkjais/tabspool/tree/v0.3.1) provided the spool mark, bookmark lists and [comparison modules](tabspool/LICENSE).
 - [Pathlift](https://github.com/jayantkjais/pathlift/tree/v0.5.3) provided the release mark, ferry illustration and two seat lists.
 - [MoveLint](https://github.com/jayantkjais/movelint/tree/v0.2.1) provided the route mark and [matching modules](movelint/LICENSE).
